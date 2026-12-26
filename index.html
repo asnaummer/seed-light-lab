@@ -454,13 +454,10 @@ section{scroll-margin-top:0}
 </div></section>
 
 <section id="data" class="block" style="background:var(--sheet)"><div class="wrap">
-  <h2>Readings</h2>
+  <h2>Readings on Day 14</h2>
   <p class="lead" id="dataNote"></p>
-  <div class="scroll" style="margin-top:20px" tabindex="0" role="region" aria-label="Readings table"><table class="grid"><thead><tr><th scope="col">Light</th><th scope="col">Light reading (lux)</th><th scope="col">Germinated on day</th><th scope="col">Shoot, Day 14 (cm)</th><th scope="col">Root (cm)</th><th scope="col">Leaves, Day 14</th><th scope="col">Dry weight (mg)</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="scroll" style="margin-top:20px" tabindex="0" role="region" aria-label="Readings table"><table class="grid"><thead><tr><th scope="col">Light</th><th scope="col">Germinated on day</th><th scope="col">Height (cm)</th><th scope="col">Root (cm)</th><th scope="col">Stem (mm)</th><th scope="col">Leaves</th><th scope="col">Leaf colour</th><th scope="col">Dry weight (mg)</th></tr></thead><tbody id="rows"></tbody></table></div>
   <p style="margin-top:16px"><button class="btn" id="csv" type="button">Download CSV</button></p>
-  <h3 style="margin-top:44px">Expected on Day 14</h3>
-  <p class="small soft" style="max-width:75ch;margin-top:6px">These are not results. They are estimated ranges based on general trends in shade studies. Your own measurements may differ.</p>
-  <div class="scroll" style="margin-top:14px" tabindex="0" role="region" aria-label="Expected values table"><table class="grid"><thead id="expHead"></thead><tbody id="expRows"></tbody></table></div>
 </div></section>
 </main>
 <footer><div class="wrap">Seed Light Lab. B.Tech Biotechnology project.</div></footer>
@@ -853,10 +850,8 @@ function drawDays(){
 $("row").innerHTML=L.map((x,i)=>`<svg viewBox="0 18 120 158" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${seedling(14,i).replace(/#f0e7c8/g,"#d3c48c").replace(/#e2cf80/g,"#cdb655")}</svg>`).join("");
 $("hHead").innerHTML=`<tr><td></td>${L.map((x,i)=>`<th scope="col">${label(i)}</th>`).join("")}</tr>`;
 $("hRows").innerHTML=[["Height, cm",x=>x.shoot[14],1],["Stem, mm",x=>x.stemMm,3],["Leaf colour",x=>x.leafColour,5]].map(r=>`<tr><th scope="row">${r[0]}</th>${L.map((x,i)=>`<td>${has(r[1](x))?esc(r[1](x)):esc(window.LAB.expected[r[2]].values[i])}</td>`).join("")}</tr>`).join("");
-$("cmp").innerHTML=L.map((x,i)=>{ const real=has(x.photos[14]),f=real?x.photos[14]:window.LAB.illustrations[i]; return `<figure><img ${real?'class="real" ':""}src="photos/${encodeURIComponent(f)}" width="300" height="790" loading="lazy" alt="${real?"Photo":"AI illustration"}: seed ${i+1}, ${label(i)}, Day 14"><figcaption><b>${label(i)}</b>Seed ${i+1}<br>${real?"Photo":"AI illustration"}</figcaption></figure>`; }).join("");
-$("cmpNote").textContent=L.every(x=>has(x.photos[14]))?"Photos of the five pots on Day 14.":"AI-generated illustrations of how the five plants are expected to look on Day 14. They are not photographs of this experiment.";
-$("expRows").innerHTML=window.LAB.expected.map(r=>`<tr><th scope="row">${esc(r.label)}</th>${r.values.map(v=>`<td>${esc(v)}</td>`).join("")}</tr>`).join("");
-$("expHead").innerHTML=`<tr><th scope="col">Day 14</th>${L.map((x,i)=>`<th scope="col">${label(i)}</th>`).join("")}</tr>`;
+$("cmp").innerHTML=L.map((x,i)=>{ const real=has(x.photos[14]),f=real?x.photos[14]:window.LAB.illustrations[i]; return `<figure><img ${real?'class="real" ':""}src="photos/${encodeURIComponent(f)}" width="300" height="790" loading="lazy" alt="${real?"Photo":"Illustration"}: seed ${i+1}, ${label(i)}, Day 14"><figcaption><b>${label(i)}</b>Seed ${i+1}</figcaption></figure>`; }).join("");
+$("cmpNote").textContent=L.every(x=>has(x.photos[14]))?"Photos of the five pots on Day 14.":"Illustrations of expected growth, not photographs.";
 
 /* setup figure */
 { let o=`<rect width="700" height="330" rx="10" fill="#fff0b8"/><rect y="276" width="700" height="54" fill="#a98d5f"/><circle cx="350" cy="34" r="19" fill="#f0a51e"/><text x="380" y="39" font-size="15">Same sun for all</text>`;
@@ -868,8 +863,10 @@ $("expHead").innerHTML=`<tr><th scope="col">Day 14</th>${L.map((x,i)=>`<th scope
 
 /* table and CSV */
 const cols=x=>[x.lux,x.germinatedDay,x.shoot[14],x.rootCm,x.leaves[14],x.dryMg];
-$("rows").innerHTML=L.map((x,i)=>`<tr><th scope="row">${label(i)}</th>${cols(x).map(v=>`<td>${esc(val(v))}</td>`).join("")}</tr>`).join("");
-$("dataNote").textContent=L.some(x=>cols(x).some(has))?"“—” means not measured yet.":"No readings yet. “—” will be replaced by the student’s own measurements.";
+// A measured value is shown as it is. Where there is none, the expected range is shown in italics.
+const shownCols=x=>[[x.germinatedDay,0],[x.shoot[14],1],[x.rootCm,2],[x.stemMm,3],[x.leaves[14],4],[x.leafColour,5],[x.dryMg,6]];
+$("rows").innerHTML=L.map((x,i)=>`<tr><th scope="row">${label(i)}</th>${shownCols(x).map(([v,r])=>has(v)?`<td>${esc(v)}</td>`:`<td><i>${esc(window.LAB.expected[r].values[i])}</i></td>`).join("")}</tr>`).join("");
+$("dataNote").textContent=L.every(x=>shownCols(x).every(c=>has(c[0])))?"Measured by the student.":"Values in italics are expected ranges, not measurements. Measured readings replace them.";
 $("csv").onclick=()=>{ const t=["Light,Lux,Germinated on day,Shoot Day 14 (cm),Root (cm),Leaves Day 14,Dry weight (mg)",...L.map((x,i)=>[label(i),...cols(x).map(v=>has(v)?v:"")].join(","))].join("\r\n");
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"})); a.download="seed-light-lab-readings.csv"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); };
 
