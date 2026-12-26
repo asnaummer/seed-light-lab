@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seed Light Lab: one kind of seed, five light conditions, 14 days</title>
+<meta name="description" content="A B.Tech Biotechnology project. Five seeds of one kind grow under five light conditions for 14 days.">
+<script>
+(function(){var t=null;try{t=localStorage.getItem("seedlab-theme")}catch(e){}
+if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+document.documentElement.dataset.theme=t})();
+</script>
+<style>
+/* light theme */
+:root{--husk:#f1f2e6;--sheet:#fbfbf5;--line:#cfd0ba;--edge:#7c7f66;--ink:#2b2118;--soft:#5b5142;--leaf:#35602a;--hover:#e3e5cf;--rail:#c9c8ae;--dot:#6f7159;--band:#3a2a1e;--try:#dfe6c6;--tryline:#aab48a;--tryedge:#5f6a43;
+  --whybg:#fdeec2;--whyline:#d9a640;--zone:#f1f2e6;--grid:#d9dac6;--c0:#2b2118;--c1:#8a5a3a;--c2:#5f7124;--c3:#35602a;--c4:#985a00;
+  --go:#35602a;--gohover:#284b1f;--soil2:#5a4030;--cream:#f4eedd;--glow:#e2ecc4;color-scheme:light;
+  --font:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+:root[data-theme=dark]{--husk:#1a1612;--sheet:#241f19;--line:#40382d;--edge:#918a74;--ink:#f3eddf;--soft:#c2b8a4;--leaf:#a8cf78;--hover:#332c23;--rail:#4c4436;--dot:#a59c86;--band:#33251a;--try:#252a1a;--tryline:#4b5436;--tryedge:#8f9a6e;
+  --whybg:#40310f;--whyline:#a87d22;--zone:#302a21;--grid:#40382d;--c0:#f3eddf;--c1:#dda27c;--c2:#c3d57c;--c3:#7fc36c;--c4:#f0b04a;
+  --go:#3f7032;--gohover:#4b833c;--soil2:#8f6c50;--glow:#2a2b19;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--husk);color:var(--ink);font:14px/1.5 var(--font);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--font);line-height:1.1;margin:0;text-wrap:balance}
+h1{font-weight:700;font-size:clamp(23px,2.2vw,31px);letter-spacing:-.015em}
+h2{font-weight:700;font-size:clamp(21px,2vw,27px);letter-spacing:-.01em}
+h3{font-weight:600;font-size:16px}
+p{margin:0;max-width:64ch}
+.wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+.soft{color:var(--soft)}.small{font-size:13px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+button{font:600 14px/1.2 var(--font);color:var(--ink);cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.btn{min-height:44px;padding:10px 18px;border:1.5px solid var(--ink);border-radius:8px;background:transparent}
+.btn:hover{background:var(--ink);color:var(--sheet)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:8px;z-index:20;background:var(--sheet);padding:10px}
+
+.brand{font:700 16px/1 var(--font);white-space:nowrap;color:inherit;text-decoration:none;padding:12px 0}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav a{color:var(--soft);text-decoration:none;font-size:13px;padding:12px 8px;white-space:nowrap}
+nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+nav a:focus-visible{outline-offset:-3px}
+
+section{scroll-margin-top:48px}
+.block{padding:68px 0}
+.lead{margin-top:12px;color:var(--soft);font-size:15px}
+
+/* lab */
+#lab{padding:18px 0 48px}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:10px}
+@media(min-width:901px){.intro h1{white-space:nowrap;flex:none}}
+.intro p{max-width:62ch;font-size:14px;color:var(--soft)}
+.timeline{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 24px;align-items:center}
+.play{display:flex;align-items:center;gap:10px;min-height:48px;min-width:108px;justify-content:center;border:0;border-radius:8px;background:var(--go);color:#fff;padding:0 18px}
+.play:hover{background:var(--gohover)}
+.play svg{width:14px;height:14px;fill:currentColor}
+.rail{position:relative;--t:40px}
+.at{position:absolute;left:calc(var(--t)/2 + (100% - var(--t))*var(--d)/14);transform:translateX(-50%)}
+.glyphs{position:relative;height:66px}
+.glyphs svg{position:absolute;bottom:0;height:64px;width:64px;cursor:pointer;opacity:.38;transition:opacity .25s}
+.glyphs svg.on{opacity:1}
+.track{position:relative;height:40px}
+.track::before,.fill{content:"";position:absolute;top:17px;height:6px;border-radius:3px}
+.track::before{left:20px;right:20px;background:var(--rail)}
+.fill{left:20px;width:calc((100% - 40px)*var(--now)/14);background:var(--leaf)}
+.tick{top:13px;width:14px;height:14px;border-radius:50%;background:var(--husk);border:3px solid var(--edge)}
+.tick.minor{top:18px;width:4px;height:4px;border:0;background:var(--dot)}
+.tick.on{border-color:var(--leaf);background:var(--husk)}.tick.minor.on{background:var(--husk)}
+.knob{top:0;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--husk);font:700 15px/40px var(--font);text-align:center;pointer-events:none}
+#day{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;-webkit-appearance:none;appearance:none}
+#day::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px}
+#day::-moz-range-thumb{width:40px;height:40px;border:0}
+#day:focus-visible~.knob{outline:3px solid var(--ink);outline-offset:3px}
+.labels{position:relative;height:50px}
+.labels button{display:flex;flex-direction:column;align-items:center;width:88px;min-height:46px;padding:3px 2px;border:0;background:none;font-weight:400;font-size:12px;line-height:1.25;color:var(--soft);border-radius:6px}
+.labels button:nth-child(-n+4){width:min(88px,calc((100% - 40px)/14))}
+.labels button b{display:block;font-weight:600;color:var(--ink)}
+.labels button:hover{background:var(--hover)}
+.labels button[aria-current]{color:var(--ink);font-weight:600}
+.labels button[aria-current] b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:2px;text-decoration-color:var(--leaf)}
+.labels button:first-child{left:0;width:calc(20px + (100% - 40px)/28);transform:none;align-items:flex-start;text-align:left}
+.labels button:last-child{left:auto;right:0;transform:none;align-items:flex-end;text-align:right}
+.steps{display:none}
+
+.why{background:var(--whybg);border:1px solid var(--whyline);border-radius:10px}
+.why h4{margin:0 0 2px;font-size:14px;font-weight:700}.why h4 span{font-weight:400;font-size:12px}.why p,.under p{line-height:1.4}.under h3{font-size:15px;margin-bottom:3px}
+.where{font-size:13px}.next{font-size:12px;color:var(--soft)}
+.note{font-size:13px;color:var(--soft)}.note b{color:var(--ink)}
+
+/* germination band */
+.band{background:var(--band);color:var(--cream)}
+.flow{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr)}
+.flow li{padding-right:18px}
+.flow svg{display:block;height:170px;width:100%}
+.flow .ground{border-top:3px solid #9c7a55;padding-top:14px;margin-right:-18px;padding-right:18px}
+.flow h3{margin-bottom:4px}.flow p{color:#dccfb8;font-size:14px}
+
+/* inside */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:36px}
+.two>*{min-width:0}
+.fig{display:block;width:100%;height:auto;margin:14px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:8px 14px;font-size:13px;border:1.5px solid var(--edge);border-radius:8px;background:none}
+.chips button:hover{border-color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--husk)}
+.say{margin-top:14px;min-height:3.1em}
+.part{transition:opacity .2s;cursor:pointer}.dim{opacity:.45}
+
+/* photos */
+.photos{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:32px}
+.photos figure{margin:0}
+.slot{aspect-ratio:4/5;border:1.5px dashed var(--edge);border-radius:8px;display:grid;place-content:center;text-align:center;padding:10px;color:var(--soft);font-size:13px}
+.photos img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px}
+.photos figcaption{margin-top:8px;font-size:12px}.photos figcaption b{display:block;font:600 14px var(--font)}
+
+/* charts */
+.tag{display:inline-block;margin-top:8px;padding:3px 9px;border:1.5px dashed var(--ink);border-radius:6px;font-size:12px;font-weight:600}
+.fig text{font-family:var(--font);fill:var(--ink);font-size:12.5px}.fig text.keep,#setupFig text{fill:#2b2118}#setupFig{min-width:620px}#setupFig text{font-size:14px}
+.health{margin-top:64px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;align-items:end}
+.rowplants{padding-left:18%;display:grid;grid-template-columns:repeat(5,1fr);border-bottom:3px solid var(--soil2)}
+.rowplants svg{width:100%;height:210px;display:block}
+
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
+thead th{font-weight:600;font-size:13px;border-bottom:1.5px solid var(--ink)}
+tbody th{font-weight:600;white-space:nowrap}
+.health table{table-layout:fixed}.health thead td{width:18%}.health tbody th{white-space:normal;text-align:left}.health td,.health th{text-align:center;padding:9px 4px;font-size:13px}
+.health caption{caption-side:bottom;text-align:left;padding-top:10px;font-size:13px;color:var(--soft)}
+
+/* experiment */
+.facts{display:grid;grid-template-columns:5fr 4fr 3fr;gap:48px;margin-top:32px}
+.facts h3{margin-bottom:8px}
+.facts dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}.facts dt{font-weight:600}.facts dd{margin:0}
+ul.plain{margin:0;padding:0;list-style:none}ul.plain li{padding:7px 0;border-bottom:1px solid var(--line)}
+.how{display:grid;grid-template-columns:7fr 5fr;gap:56px;margin-top:48px;align-items:center}
+.how ol{margin:12px 0 0;padding-left:1.4em}.how li{padding:6px 0 6px 6px}.how li::marker{font:700 14px var(--font);color:var(--leaf)}
+
+/* challenges */
+.try{background:var(--try)}
+.tasks{margin-top:28px;border-top:1.5px solid var(--ink)}
+.task{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px 40px;padding:22px 0;border-bottom:1px solid var(--tryline)}
+.task .say{margin-top:10px;min-height:0}
+.task .chips button{border-color:var(--tryedge)}
+.link{border:0;background:none;padding:10px 0;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+
+.uses{display:flex;flex-wrap:wrap;gap:8px 40px;margin-top:10px;font:600 15px var(--font)}
+.end{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:44px}
+.end h3{margin-bottom:6px}
+footer{background:var(--band);color:#dccfb8;padding:22px 0;font-size:13px}
+.mode{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;border:0;background:none;font-size:13px;white-space:nowrap}
+.mode i{position:relative;width:34px;height:20px;border-radius:10px;border:1.5px solid var(--edge);background:var(--sheet)}
+.mode i::after{content:"";position:absolute;top:2.5px;left:3px;width:12px;height:12px;border-radius:50%;background:var(--ink);transition:transform .2s}
+.mode[aria-checked=true] i{background:var(--go);border-color:var(--ink)}.mode[aria-checked=true] i::after{transform:translateX(13px)}
+
+@media(max-width:1300px){.fig text{font-size:16.5px}}
+@media(max-width:900px){
+  .wrap{padding:0 20px}
+  .fig text{font-size:14px}
+  .block{padding:60px 0}
+  .two,.facts,.how,.health,.end,.task{grid-template-columns:minmax(0,1fr);gap:32px}.task{gap:12px}
+  .flow{grid-template-columns:1fr;margin-top:24px}
+  .flow li{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:0;border-top:1px solid #6b523d}
+  .flow svg{height:104px}.flow .ground{border:0;margin:0;align-self:center;padding:12px 0}
+}
+@media(max-width:600px){
+  .photos{grid-template-columns:1fr 1fr}
+  .rowplants{padding-left:25%}.health thead td{width:25%}.rowplants svg{height:84px}
+  .fig text{font-size:19.5px}
+}
+@media(max-width:370px){.fig text{font-size:22.5px}}
+@media(max-width:1179px){
+  .timeline{position:sticky;top:0;z-index:8;background:var(--husk);margin:0 -20px;padding:8px 20px;border-bottom:1px solid var(--line);grid-template-columns:auto 1fr;gap:4px 12px}
+  .glyphs,.labels{display:none}.rail{grid-column:1/-1}
+  .play{min-width:96px;min-height:44px;padding:0 12px}
+  .steps{display:flex;justify-content:flex-end;align-items:center;gap:8px;min-width:0}
+  .steps span{margin-right:auto;font:600 14px/1.2 var(--font)}
+  .steps button{width:44px;height:44px;border:1.5px solid var(--edge);border-radius:8px;background:none;font-size:20px;flex:none}
+  .steps button:disabled{opacity:.35}
+}
+/* ---- dashboard ---- */
+.app{display:grid;grid-template-columns:88px minmax(0,1fr)}
+.menu{position:sticky;top:0;height:100vh;z-index:9;background:var(--sheet);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:8px 6px;overflow-y:auto;scrollbar-width:none}
+.menu .brand{display:grid;justify-items:center;gap:2px;font-size:12px;line-height:1.15;text-align:center;padding:2px 0 6px;white-space:normal}
+.menu .brand svg{width:26px;height:26px}
+.menu nav{display:flex;flex-direction:column;gap:1px;margin:0;width:100%;overflow:visible}
+.menu nav a{display:grid;justify-items:center;gap:2px;padding:6px 0;font-size:12px;line-height:1.2;border-radius:10px;min-height:44px;align-content:center}
+.menu nav a:hover{background:var(--hover);text-decoration:none}
+.menu nav a[aria-current]{background:var(--ink);color:var(--husk)}
+.menu nav svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.menu .mode{flex-direction:column;gap:3px;margin-top:auto;font-size:12px;padding:6px 0;min-height:44px}
+section{scroll-margin-top:0}
+#lab{padding:12px 20px 14px;background:radial-gradient(90% 80% at 45% 30%,var(--glow),transparent 75%)}
+.dash{display:grid;grid-template-columns:204px minmax(0,1fr) 344px;grid-template-rows:minmax(306px,1fr) auto auto;gap:8px 16px;height:clamp(618px,calc(100vh - 26px),900px);max-width:1640px;margin:0 auto}
+.panel{background:var(--sheet);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 18px -12px #0005}
+.left{display:flex;flex-direction:column;min-width:0;min-height:0;padding-top:4px}
+.left h1{font-size:22px;line-height:1.14}
+.dial{flex:1;display:grid;grid-template-columns:74px 1fr;gap:14px;margin-top:8px;min-height:128px;max-height:330px}
+.sunv{position:relative;touch-action:none;cursor:ns-resize;margin:14px 0}
+.sunv::before,.sunv .lit{content:"";position:absolute;right:14px;width:6px;border-radius:3px;bottom:0}
+.sunv::before{top:0;background:var(--rail)}.sunv .lit{height:calc(var(--l)*25%);background:#f0a51e}
+.sunv span{position:absolute;left:0;transform:translateY(50%);font-size:12px;color:var(--soft)}.sunv span.on{color:var(--ink);font-weight:700}
+.sunv .sun{position:absolute;right:0;bottom:calc(var(--l)*25%);width:34px;height:34px;transform:translateY(50%);pointer-events:none}
+.sunv input{position:absolute;inset:0;opacity:0;pointer-events:none;width:100%;height:100%;margin:0}
+.sunv input:focus-visible~.sun{outline:3px solid var(--ink);outline-offset:1px;border-radius:50%}
+.big{align-self:center;min-width:0}
+.big strong{display:block;font-size:44px;line-height:1;letter-spacing:-.03em;font-weight:700}
+.big .net{margin:8px 0 2px;width:46px}
+.big p{font-size:13px;color:var(--soft)}.big p b{color:var(--ink)}
+.net{display:block;width:34px;overflow:visible}.net .ry{stroke:var(--c4);stroke-width:2.2;stroke-linecap:round}.net .nt{fill:var(--ink);stroke:var(--ink);stroke-width:1}
+.stats{display:block;margin:4px 0 0;border-top:1px solid var(--line)}
+.stats div,.stats div:first-child{display:flex;justify-content:space-between;gap:8px;padding:1px 0;border:0;border-bottom:1px solid var(--line)}
+.stats dt,.stats dd{font-size:12px;line-height:1.4}.stats dd{font-weight:600}.stats small{font-size:12px}
+.stathead{margin:4px 0 0;font-size:12px;font-weight:600}
+.stage{position:relative;min-width:0;min-height:0;border-radius:16px;isolation:isolate}
+.stage::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;height:96%;aspect-ratio:1;max-width:96%;transform:translate(-50%,-50%);border-radius:50%;background:var(--sky);transition:background .3s}
+.stage::after{content:"";position:absolute;z-index:-1;left:50%;bottom:2%;width:min(46%,420px);height:13%;transform:translateX(-50%);background:radial-gradient(closest-side,#0006,transparent)}
+.stage.many::before{left:0;width:100%;max-width:none;height:74%;top:52%;aspect-ratio:auto;transform:translateY(-50%);border-radius:16px;background:linear-gradient(90deg,#2f2b26,#8d9482 25%,#cfd6b8 50%,#ebe9bd 72%,#fff0b8)}
+.stage.many::after{display:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;border-radius:16px}
+.stage.drag #cv{cursor:grabbing!important}
+#flat{display:none;position:absolute;inset:0;overflow:hidden;border-radius:16px}.flat #flat{display:block}.flat #cv,.flat .ctl,.flat .lens,.flat .hint,.flat .partbox,.flat .views{display:none!important}
+#flat svg,.mini svg{width:100%;height:100%;overflow:visible}
+#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#wires path{stroke:var(--ink);stroke-width:1.2;fill:none;paint-order:stroke}#wires circle{fill:#f0a51e;stroke:var(--ink);stroke-width:1.6}
+#pins button{position:absolute}
+.pin{min-height:36px;padding:6px 13px;border:1px solid var(--line);border-radius:18px;background:var(--sheet);font-size:13px;box-shadow:0 5px 14px -8px #0007;max-width:38%}
+.pin:hover{border-color:var(--ink)}.pin[aria-pressed=true]{background:var(--ink);color:var(--husk);border-color:var(--ink)}
+.pin.r1{right:2%;top:27%}.pin.r2{right:2%;top:66%}.pin.l1{left:2%;top:36%}.pin.l2{left:2%;top:73%}
+.tagpot{transform:translateX(-50%);min-height:32px;padding:5px 12px;border:1px solid var(--line);border-radius:16px;background:var(--sheet);font-size:12px;white-space:nowrap}
+.tagpot[aria-pressed=true]{background:var(--ink);color:var(--husk)}
+.views{position:absolute;left:2%;top:0;display:flex;padding:3px;border-radius:21px;background:var(--sheet);border:1px solid var(--line);z-index:2}
+.views button{min-height:34px;padding:5px 14px;border:0;border-radius:17px;background:none;font-size:13px}.views button[aria-pressed=true]{background:var(--ink);color:var(--husk)}
+.ctl{position:absolute;right:2%;top:0;display:flex;gap:4px;z-index:2}
+.ctl button{width:36px;height:36px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--sheet);display:grid;place-items:center}
+.ctl button:hover:not(:disabled){border-color:var(--ink)}.ctl button:disabled{opacity:.4}
+.ctl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hint{position:absolute;left:2%;bottom:0;max-width:34%;font-size:12px;line-height:1.3;color:var(--soft);pointer-events:none}.many .hint{max-width:90%}
+.info{grid-column:3;grid-row:1/3;display:flex;flex-direction:column;gap:8px;min-height:0}
+.info .panel{padding:13px 16px}
+.top{display:grid;grid-template-columns:1fr 118px;gap:10px}
+.lens{width:118px;height:118px;border-radius:50%;background:var(--sky);border:3px solid var(--sheet);box-shadow:0 0 0 1px var(--edge);transition:background .3s}
+.info h2{font-size:20px;margin:2px 0 4px}.where{display:block;font-size:12px}.where span{display:block;font-weight:600}
+.info dl.ev{margin:6px 0 0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px}.ev dt{font-weight:600;color:var(--leaf)}.ev dd{margin:0}.ev dt,.ev dd{line-height:1.38}
+.next{margin:0;padding:0}
+.partbox{margin-top:7px;padding-top:7px;border-top:1px solid var(--line);line-height:1.38;font-size:13px;min-height:52px}
+.under{margin:0;padding:0;border:0}.why{margin-top:9px;padding:9px 13px 11px}
+.info .eff{flex:1}
+.timeline{grid-column:1/3;padding:6px 16px 4px;grid-template-columns:auto minmax(0,1fr);gap:0 18px}
+.glyphs{height:56px}.glyphs canvas{position:absolute;bottom:0;width:56px;height:56px;cursor:pointer;opacity:.42;transition:opacity .25s}.glyphs canvas.on{opacity:1}
+.glyphs svg{height:56px;width:56px}
+.labels{height:48px}.labels button{min-height:44px}
+.labels button:nth-child(-n+4){font-size:12px}
+.cards{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 96px;align-items:center;height:98px;padding:0 6px 0 14px;text-align:left;font-weight:400;font-size:12px;color:var(--soft);background:var(--sheet);border:1px solid var(--line);border-radius:16px}
+.card:hover{border-color:var(--ink)}.card[aria-pressed=true]{border-color:var(--leaf);box-shadow:inset 0 0 0 2px var(--leaf)}
+.card b{display:block;font-size:15px;color:var(--ink);margin-bottom:5px}.card .net{margin-bottom:4px;width:30px}
+.card .mini{display:block;width:96px;height:96px;border-radius:50%;overflow:hidden;position:relative}
+.card .mini::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--sky)}
+.card canvas{position:relative;display:block;width:100%;height:100%}
+.note{max-width:1640px;margin:8px auto 0}
+@media(min-height:760px) and (min-width:1180px){.info{gap:12px}.info .panel{padding:14px 18px}.why{margin-top:12px}.partbox{margin-top:10px;padding-top:10px}}
+@media(max-width:1240px) and (min-width:1180px){.dash{grid-template-columns:176px minmax(0,1fr) 312px;gap:8px 12px}.left h1{font-size:21px}.info .panel{padding:9px 12px}.card{grid-template-columns:minmax(0,1fr) 76px;padding-left:10px}.card .mini{width:76px;height:76px}.dial{grid-template-columns:70px 1fr;gap:8px}.big strong{font-size:36px}.labels button:nth-child(-n+4){font-size:12px}#lab{padding-inline:12px}}
+@media(max-width:1179px){
+  .app{display:block}
+  .menu{position:static;height:auto;border:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;padding:0 16px;overflow:visible}
+  .menu .brand{display:flex;align-items:center;font-size:16px;gap:8px}.menu .mode{flex-direction:row;margin:0;font-size:13px;gap:8px}
+  .menu nav{grid-column:1/-1;flex-direction:row;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 10px;width:auto}.menu nav a{padding:10px 8px;font-size:13px;flex:none}.menu nav svg{display:none}
+  #lab{padding:14px 20px 28px}
+  .dash{display:flex;flex-direction:column;height:auto;gap:12px}
+  .left{order:0;padding:0}.dial{flex:none;height:200px;max-width:340px}
+  .timeline{order:1;margin:0 -20px;padding:8px 20px;border-radius:0;border-width:0 0 1px;background:var(--sheet);box-shadow:none}
+  .stage{order:2;height:clamp(350px,56vw,520px)}.cards{order:3}.info{order:4}
+  .info{display:grid;grid-template-columns:1fr 1fr}.info .panel{padding:14px 16px}
+  .card{grid-template-columns:1fr;height:auto;padding:4px 4px 10px;justify-items:center;text-align:center}.card .mini{order:-1}.card .net{margin:0 auto 4px}
+}
+@media(max-width:699px){
+  .left h1{font-size:23px}.dial,.views{display:none}.stathead{margin-top:12px}
+  .info{display:flex}.cards{gap:5px}.card b{font-size:12px;margin-bottom:3px}.card .mini{width:60px;height:60px}.card{border-radius:12px;font-size:12px;padding:4px 0 10px}.card b{letter-spacing:-.01em}
+  .stage{height:350px}.stage::before{height:auto;width:92%}.pin{padding:6px 10px;font-size:12px}.pin.r1{top:19%}.pin.l1{top:27%}.pin.r2{top:64%}.pin.l2{top:73%}
+}
+@media(min-height:860px) and (min-width:1180px){.top{grid-template-columns:1fr}.lens{width:220px;height:220px;order:-1;margin:2px auto 0}.info h2{font-size:22px}}
+@media(max-width:1179px){
+  .menu .mode{grid-row:1;grid-column:2}
+  .left{display:contents}.left h1{order:0}.timeline{order:1}.stage{order:2;margin-bottom:22px}.dial{order:3;margin:0}.cards{order:4}.info{order:5}.stathead{order:6;margin:4px 0 -8px}.stats{order:7}
+  .hint{left:0;right:0;bottom:-22px;max-width:none;text-align:center}
+  .ctl button{width:44px;height:44px}.views button{min-height:44px}.views{border-radius:26px}.views button{border-radius:22px}.pin,.tagpot{min-height:44px;border-radius:22px}
+}
+@media(pointer:coarse){.ctl button{width:44px;height:44px}.pin,.tagpot,.views button{min-height:44px}}
+@media(max-width:699px){.pin.r1{top:20%}.pin.l1{top:28%}.pin.r2{top:62%}.pin.l2{top:74%}}
+@media(max-width:350px){.fig text{font-size:24px}}
+.flat .mini svg{position:relative;padding:8px}
+@media(max-width:350px){.cards{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{.menu,.timeline .play,.steps{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#lab">Skip to the lab</a>
+<div class="app">
+<header class="menu">
+  <a class="brand" href="#lab"><svg viewBox="0 0 26 26" aria-hidden="true"><ellipse cx="13" cy="18" rx="9" ry="6.500" fill="#6f8d3a"/><path d="M13 12C13 6 9 4 4 4c0 5 4 7 9 8 0-5 3-8 9-8 0 6-4 8-9 8" fill="#f0a51e"/></svg>Seed Light Lab</a>
+  <nav aria-label="Page sections"><a href="#lab" aria-current=true><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.500 15h9"/></svg>Lab</a><a href="#process"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6M12 10c0-3 3-5 7-5 0 4-3 6-7 6"/></svg>Germination</a><a href="#inside"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 6 0 1 0 16 0 8 6 0 1 0-16 0M12 12c-3 0-4-1-5-3M12 12c1-2 3-3 5-3"/></svg>Inside</a><a href="#compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v13H4zM4 16l5-4 4 3 3-2 4 3M15 9.500v.01"/></svg>Photos</a><a href="#saturation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M5 18c3-8 6-9 14-9"/></svg>Saturation</a><a href="#setup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10v16H7zM10 3h4v4h-4zM10 12h4M10 16h4"/></svg>Experiment</a><a href="#try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4 2.800c-.7.300-1 .8-1 1.700M12 17v.01M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0"/></svg>Try it</a><a href="#science"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2v14"/></svg>Science</a><a href="#data"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M4 14.500h16M10 5v14"/></svg>Data</a></nav>
+  <button class="mode" id="mode" type="button" role="switch" aria-checked="false"><i aria-hidden="true"></i>Dark mode</button>
+</header>
+<div>
+<main>
+
+<section id="lab" aria-label="Lab">
+  <div class="dash">
+    <div class="left">
+      <h1>Same seeds. Same water. Different light.</h1>
+      <div class="dial">
+        <div class="sunv" id="sunv">
+          <input id="sunin" type="range" min="0" max="4" step="1" value="4" aria-label="Light level">
+          <div class="lit"></div>
+          <span style="bottom:100%">100%</span><span style="bottom:75%">75%</span><span style="bottom:50%">50%</span><span style="bottom:25%">25%</span><span style="bottom:0">0%</span>
+          <svg class="sun" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 1.500v5M17 27.500v5M1.500 17h5M27.500 17h5M6 6l3.500 3.500M24.500 24.500L28 28M28 6l-3.500 3.500M9.500 24.500L6 28" stroke="#c57d00" stroke-width="2.600" stroke-linecap="round"/><circle cx="17" cy="17" r="8.500" fill="#f0a51e" stroke="#c57d00" stroke-width="1.500"/></svg>
+        </div>
+        <div class="big"><strong id="bigPct"></strong><div id="bigNet"></div><p id="bigSay"></p><p>Drag the sun</p></div>
+      </div>
+      <p class="stathead" id="statHead"></p>
+      <dl class="stats" id="stats"></dl>
+    </div>
+
+    <div class="stage" id="stage">
+      <canvas id="cv" tabindex="0" role="application" aria-roledescription="3D view" aria-label="Seedling in a cut soil block. Arrow keys turn it, plus and minus zoom, 0 resets. Use the part buttons to read about each part."></canvas>
+      <div id="flat" aria-hidden="true"></div>
+      <svg id="wires" aria-hidden="true"></svg>
+      <div class="views" role="group" aria-label="View"><button type="button" id="vOne" aria-pressed="true">One seed</button><button type="button" id="vAll" aria-pressed="false">All five</button></div>
+      <div class="ctl" role="group" aria-label="Move the view">
+        <button type="button" id="tl" aria-label="Turn left" title="Turn left"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.200M4 4v5h5"/></svg></button>
+        <button type="button" id="tr" aria-label="Turn right" title="Turn right"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.200M20 4v5h-5"/></svg></button>
+        <button type="button" id="zin" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button type="button" id="zout" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <button type="button" id="zre" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6.500 9.500V20h11V9.500"/></svg></button>
+      </div>
+      <div id="pins"></div>
+      <p class="hint">Drag to turn. Click a part to read about it.</p>
+    </div>
+
+    <aside class="info" aria-label="What is happening">
+      <div class="panel">
+        <div class="top"><div><p class="where"><span id="sDay"></span><span id="sPot"></span></p><h2 id="sStage"></h2><p class="next" id="sNext"></p></div><canvas class="lens" id="lens" role="img" aria-label="Close-up of the plant"></canvas></div>
+        <dl class="ev"><dt>You see</dt><dd id="sSee"></dd><dt>Inside</dt><dd id="sInside"></dd></dl>
+        <p class="partbox"><b id="pName"></b> <span id="pSay"></span></p>
+      </div>
+      <div class="panel eff">
+        <div class="under"><h3 id="uHead"></h3><p id="uWhat"></p></div>
+        <div class="why"><h4>Why? <span>Expected, not observed yet</span></h4><p id="uWhy"></p></div>
+      </div>
+    </aside>
+
+    <div class="timeline panel">
+      <button class="play" id="play" type="button"></button>
+      <div class="steps"><span id="mStage"></span><button type="button" id="prev" aria-label="Previous stage">←</button><button type="button" id="nextb" aria-label="Next stage">→</button></div>
+      <div class="rail" id="rail">
+        <div class="glyphs" id="glyphs" aria-hidden="true"></div>
+        <div class="track" id="track"><div class="fill"></div><input id="day" type="range" min="0" max="14" step="1" value="7" aria-label="Day of growth"><div class="knob at" id="knob" aria-hidden="true"></div></div>
+        <div class="labels" id="labels"></div>
+      </div>
+    </div>
+
+    <div class="cards" id="pots" role="group" aria-label="Five seeds, five lights"></div>
+  </div>
+  <p class="note"><b>The 3D plants show expected growth, not results.</b> Kept the same in every pot: <span id="seedName"></span>, one seed, water, soil and pot size.</p>
+  <p class="sr" role="status" id="live"></p>
+</section>
+
+<section id="process" class="band block"><div class="wrap">
+  <h2>How a seed germinates</h2>
+  <ol class="flow" id="flow"></ol>
+</div></section>
+
+<section id="inside" class="block"><div class="wrap">
+  <h2>Inside the seed and leaf</h2>
+  <div class="two">
+    <div>
+      <h3>A seed, cut open</h3>
+      <svg class="fig" id="seedcut" viewBox="0 0 520 300" role="img" aria-label="Cut seed showing the seed coat, stored food, young root and young shoot">
+        <g class="part" data-p="0"><path d="M262 28C382 22 470 82 468 156S376 276 256 272 54 222 56 146 142 34 262 28Z" fill="#5f7d33"/><path d="M208 261q26 6 52 2" stroke="#f4eedd" stroke-width="5" stroke-linecap="round" fill="none"/></g>
+        <g class="part" data-p="1"><path d="M262 44C370 38 452 90 451 156S372 259 258 256 72 212 73 147 154 50 262 44Z" fill="#ecdfa6"/><path d="M120 120q60-50 150-48M106 160q30 60 110 70M330 86q70 24 84 70M350 224q40-14 58-44" stroke="#d6c37c" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+        <g class="part" data-p="2"><path d="M262 226C222 226 176 206 158 168c-4-10 8-16 14-8 20 28 54 42 92 42Z" fill="#fffaf0" stroke="#b49a5c" stroke-width="2"/></g>
+        <g class="part" data-p="3"><path d="M258 214c26 0 44-14 50-42" stroke="#b7c96a" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M306 176c-22-20-20-48-2-66 16 20 18 44 2 66ZM308 176c4-28 24-42 50-42-2 26-20 44-50 42Z" fill="#8fb052" stroke="#56772f" stroke-width="2"/></g>
+      </svg>
+      <div class="chips" id="parts" role="group" aria-label="Seed parts"></div>
+      <p class="say" id="partSay" aria-live="polite"></p>
+    </div>
+    <div>
+      <h3>A leaf cell, magnified</h3>
+      <svg class="fig" id="cell" viewBox="0 0 520 300" role="img" aria-labelledby="cellSay"></svg>
+      <div class="chips" id="cellLights" role="group" aria-label="Light level"></div>
+      <p class="say" id="cellSay" aria-live="polite"></p>
+    </div>
+  </div>
+</div></section>
+
+<section id="compare" class="block" style="padding-top:0"><div class="wrap">
+  <h2>Real photos, side by side</h2>
+  <p class="lead">The five pots on <b id="cmpDay"></b>, the day chosen on the timeline.</p>
+  <div class="photos" id="cmp"></div>
+</div></section>
+
+<section id="saturation" class="block" style="background:var(--sheet)"><div class="wrap">
+  <h2>Where does extra light stop helping?</h2>
+  <p class="lead">More light usually means more growth, up to a level. After that, extra light adds little. That level is called the saturation point.</p>
+  <div class="two">
+    <div><h3>Light and growth on Day 14</h3><span class="tag" id="satTag"></span><div id="satChart"></div><p class="small soft">Growth here means dry weight, not height. Plants in the dark can grow tall and still be weak.</p></div>
+    <div><h3>Height, day by day</h3><span class="tag" id="dayTag"></span><div id="dayChart"></div><p class="small soft">One line for each light condition.</p></div>
+  </div>
+  <div class="health">
+    <div><h3 style="font-size:19px">Taller is not always healthier</h3><p style="margin-top:12px">A seedling in the dark stretches to look for light. It can be the tallest and still have a thin stem and pale leaves. So we record the stem and leaf colour along with height.</p></div>
+    <div><div class="rowplants" id="row"></div><div class="scroll"><table><caption>The drawings show the expected pattern on Day 14. “—” means not measured yet.</caption><thead id="hHead"></thead><tbody id="hRows"></tbody></table></div></div>
+  </div>
+</div></section>
+
+<section id="setup" class="block"><div class="wrap">
+  <h2>The experiment</h2>
+  <div class="facts">
+    <div><h3>Aim</h3><p>To see how five light conditions affect germination and 14 days of growth.</p><h3 style="margin-top:22px">What we expect</h3><p>Less light gives taller, thinner and paler plants. More light gives shorter plants with stronger stems and greener leaves.</p></div>
+    <div><h3>Variables</h3><dl><dt>Changed</dt><dd>Light condition</dd><dt>Measured</dt><dd>Germination day, shoot and root length, leaves, stem, leaf colour, dry weight</dd><dt>Same</dt><dd>Seed type, water, soil, pot, sowing depth</dd></dl></div>
+    <div><h3>Materials</h3><ul class="plain"><li>5 seeds, 5 pots, soil</li><li>Shade nets, one closed box</li><li>Lux meter, ruler</li><li>Fine weighing scale</li></ul></div>
+  </div>
+  <div class="how">
+    <div><div class="scroll" tabindex="0" role="region" aria-label="Setup drawing"><svg class="fig" id="setupFig" viewBox="0 0 700 330" role="img" aria-label="Five pots in a row under one sun. The first is in a closed box. The next three are under shade nets that let in 25, 50 and 75 percent of the light. The last has no net."></svg></div><p class="small soft">Plants are drawn as expected on Day 14.</p></div>
+    <div><h3>Method</h3><ol><li>Soak the seeds.</li><li>Sow one seed in each of the 5 pots.</li><li>Place each pot under one light condition.</li><li>Give every pot the same water each day.</li><li>Record readings and take photos.</li><li>Take the final measurements on Day 14.</li></ol></div>
+  </div>
+</div></section>
+
+<section id="try" class="block try"><div class="wrap">
+  <h2>Try it yourself</h2>
+  <div class="tasks">
+    <div class="task"><h3>Look at Day 7. Which plant is taller, dark or full sun?</h3><div><div class="chips" data-q="1"><button type="button">Dark</button><button type="button">Full sun</button></div><p class="say" role="status" id="a1"></p></div></div>
+    <div class="task"><h3>Which light do you think grows the strongest plant?</h3><div><div class="chips" data-q="2"></div><p class="say" role="status" id="a2"></p></div></div>
+    <div class="task"><h3>After which level will extra light stop helping?</h3><div><div class="chips" data-q="3"></div><p class="say" role="status" id="a3"></p></div></div>
+  </div>
+</div></section>
+
+<section id="science" class="block"><div class="wrap">
+  <h2>Science and limits</h2>
+  <div class="two">
+    <div><h3>What this study can say</h3><p style="margin-top:8px">How these five plants grew over 14 days, each under its own light.</p></div>
+    <div><h3>What it cannot say</h3><p style="margin-top:8px">With one seed per light, it cannot prove a general rule or an exact saturation point. Two seeds can grow differently even in the same light. Pots in more sun are also warmer and dry faster.</p></div>
+  </div>
+  <h3 style="margin-top:48px">Where this is useful</h3>
+  <p class="uses"><span>Plant nurseries</span><span>Greenhouse shade planning</span><span>Indoor farming</span></p>
+</div></section>
+
+<section id="data" class="block" style="background:var(--sheet)"><div class="wrap">
+  <h2>Readings, references and team</h2>
+  <p class="lead" id="dataNote"></p>
+  <div class="scroll" style="margin-top:24px" tabindex="0" role="region" aria-label="Readings table"><table style="min-width:760px"><thead><tr><th scope="col">Light</th><th scope="col">Light reading (lux)</th><th scope="col">Germinated on day</th><th scope="col">Shoot, Day 14 (cm)</th><th scope="col">Root (cm)</th><th scope="col">Leaves, Day 14</th><th scope="col">Dry weight (mg)</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p style="margin-top:20px"><button class="btn" id="csv" type="button">Download CSV</button></p>
+  <div class="end">
+    <div><h3>Conclusion</h3><p class="soft">To be written after the real readings.</p></div>
+    <div><h3>References</h3><p class="soft">To add: papers and methods used.</p></div>
+    <div><h3>Team</h3><p class="soft">To add: student, guide, department and college.</p></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">Seed Light Lab. B.Tech Biotechnology project.</div></footer>
+</div></div>
+
+<script src="data.js"></script>
+<script>
+const L = LAB.lights, $ = id => document.getElementById(id);
+const label = i => i===0 ? "Dark" : i===4 ? "Full sun" : `${L[i].pct}% light`;
+/* What each light does, and why. Four periods: Day 0-2, 3-4, 5-9, 10-14. Expected, not observed. */
+const SPROUT = "This seed does not need light to sprout. It needs water, air and warmth, and it lives on its own stored food.";
+const EFFECT = [
+  [["No difference yet. The seed is still under the soil.", SPROUT],
+   ["The stem comes up fast. It is pale and bent.", "Light is the signal to stop stretching. Without it, the seedling spends its stored food on a longer stem to find light."],
+   ["The stem is tall, thin and pale. The leaves stay tiny and yellow.", "This is called etiolation. In the dark, growth hormones such as auxin keep the stem stretching, and green chlorophyll cannot form."],
+   ["The stem is weak and may fall over. The plant may start to die.", "The stored food is almost used up. Without light there is no photosynthesis, so the plant cannot make new food."]],
+  [["No clear difference yet. The seed is still under the soil.", SPROUT],
+   ["The shoot comes up and stretches. It starts to turn green.", "Weak light is only a weak signal to stop stretching. Auxin, a growth hormone, helps the stem cells keep getting longer."],
+   ["The stem is long and thin. The leaves are small and light green.", "Low light means less photosynthesis, so there is less sugar to build leaves. The plant uses more of its food to grow taller."],
+   ["The plant is tall but weak, with small leaves.", "The leaves make sugar slowly in low light, and the stored food in the seed has run low. There is little left to thicken the stem."]],
+  [["No clear difference yet. The seed is still under the soil.", SPROUT],
+   ["The shoot comes up, begins to straighten and turns green.", "Light slows the stretching and opens the bend. It also lets the plant make chlorophyll, which gives the green colour."],
+   ["The stem grows steadily. The leaves open and turn green.", "There is enough light to make chlorophyll and a fair amount of sugar, so the stem does not need to stretch as much."],
+   ["Growth is steady. New leaves keep opening.", "The leaves now feed the plant. Light may still be the limit here, so more light could still add growth."]],
+  [["No clear difference yet. The seed is still under the soil.", SPROUT],
+   ["The shoot is shorter and straightens early.", "Stronger light is a stronger signal to slow the stem. More food can then go to the leaves and roots."],
+   ["The stem is shorter and thicker. The leaves are greener.", "More light means more photosynthesis. The extra sugar builds a thicker stem and wider leaves."],
+   ["The plant is sturdy, with wide green leaves.", "Photosynthesis is fast. The leaves may be close to the most light they can use, so extra light may add little."]],
+  [["The seed is still under the soil. This soil may dry first.", "Light is not needed to sprout, but the sun warms the soil. Warm soil loses water faster, and the seed needs that water."],
+   ["The shoot stays short. The top of the soil dries quickly.", "Strong light slows stem stretching. The sun also warms the pot, so water leaves the soil faster."],
+   ["The plant is short and compact. Its leaves may droop at midday.", "Light is highest, but so are heat and water loss. The leaves may close their tiny pores to save water, which slows food making."],
+   ["The plant is compact and dark green. It may not grow more than at 75% light.", "A leaf can use only so much light. This limit is called saturation. Beyond it, extra sun mostly adds heat and water loss."]]
+];
+const period = d => d<3?0:d<5?1:d<10?2:3;
+const STAGES = [
+  {d:0, s:"Sowing", see:"A dry, hard seed is placed in wet soil.", in:"The seed is resting."},
+  {d:1, s:"Water intake", see:"The seed swells and its coat softens.", in:"Water enters and enzymes become active."},
+  {d:2, s:"Root appears", see:"A small white root breaks the coat.", in:"Stored food is broken down to feed new cells."},
+  {d:3, s:"Shoot grows", see:"A bent stem pushes up through the soil.", in:"Cells stretch. The bend protects the tip."},
+  {d:5, s:"Seed leaves open", see:"The stem straightens and the seed leaves open.", in:"In light, green chlorophyll forms.",
+    dsee:"The stem stays bent and pale. The seed leaves stay yellow.", din:"Without light, green chlorophyll does not form."},
+  {d:7, s:"First true leaves", see:"Two new leaves unfold.", in:"Photosynthesis starts to supply food.",
+    dsee:"The stem keeps stretching. New leaves stay tiny.", din:"No photosynthesis. It still lives on stored food."},
+  {d:10, s:"Leaf growth", see:"Leaves widen. The seed leaves shrink.", in:"Stored food runs low. Leaves now feed the plant.",
+    dsee:"The stem is long and weak. Leaves do not widen.", din:"Stored food runs low and no new food is made."},
+  {d:14, s:"Final reading", see:"Growth is measured for the last time.", in:"The five plants are now compared."}
+];
+const stageIx = d => { let k=0; STAGES.forEach((x,i)=>{ if(x.d<=d) k=i; }); return k; };
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+let light = 4, day = 7, shown = 7, timer = null, guess = null, part = 1;
+
+/* ---------- seedling drawing ---------- */
+const cl = (x,a=0,b=1) => Math.max(a,Math.min(b,x)), r1 = x => Math.round(x*10)/10;
+const LEAF = ["#e2cf80","#7d9f45","#5a8d3c","#437a2f","#3a6a2a"], STEM = ["#f0e7c8","#c3cf8c","#a3bd68","#8bac52","#7d9f49"];
+function leaf(x,y,rot,len,wid,fill){
+  if(len<1) return "";
+  return `<g transform="translate(${r1(x)} ${r1(y)}) rotate(${r1(rot)})"><path d="M0 0C${r1(wid)} ${r1(-len*.2)} ${r1(wid*.8)} ${r1(-len*.72)} 0 ${r1(-len)}C${r1(-wid*.8)} ${r1(-len*.72)} ${r1(-wid)} ${r1(-len*.2)} 0 0Z" fill="${fill}"/><path d="M0 0V${r1(-len*.82)}" stroke="#fff" stroke-opacity=".32" stroke-width=".9"/></g>`;
+}
+function seedling(d,l,rootCol="#f1e6cc"){
+  const y0=190, x0=60, dark=l===0;
+  const t=cl((d-2)/12), len=14*cl(d-2)+[138,108,86,74,64][l]*(1-Math.pow(1-t,1.8));
+  const top=y0-len, tx=x0+[9,4,1,0,0][l]*t, s=[11,6,3,2,1][l]*t;
+  const P=[[x0,y0],[x0+s,y0-len*.35],[x0-s,y0-len*.7],[tx,top]];
+  const bez=u=>[0,1].map(k=>(1-u)**3*P[0][k]+3*(1-u)**2*u*P[1][k]+3*(1-u)*u*u*P[2][k]+u**3*P[3][k]);
+  let o="";
+  /* root */
+  const rl=[.68,.78,.92,1,1][l]*82*(1-Math.pow(1-cl((d-1.3)/12.7),2.3));
+  if(rl>0.5){
+    o+=`<path d="M${x0} ${y0}C${x0+4} ${r1(y0+rl*.3)} ${x0-4} ${r1(y0+rl*.7)} ${x0+1} ${r1(y0+rl)}" fill="none" stroke="${rootCol}" stroke-width="${r1(1.8+cl(d/14)*1.4)}" stroke-linecap="round"/>`;
+    for(let i=0;i<8;i++){ const f=(i+1.2)/9.5, y=y0+rl*f, ll=cl((rl*(1-f)-7)*.62,0,24)*cl((d-3)/3); if(ll>1.5){ const q=i%2?1:-1; o+=`<path d="M${x0} ${r1(y)}q${r1(q*ll*.6)} ${r1(ll*.1)} ${r1(q*ll)} ${r1(ll*.55)}" fill="none" stroke="${rootCol}" stroke-width="1.2" stroke-linecap="round"/>`; } }
+  }
+  /* bend at the tip, straightens in light */
+  const k = (dark ? cl((11-d)/5,.45,1) : cl((5-d)/1.8))*cl((d-2.2)/.8), hx=12*k, hy=5*k;
+  if(len>1){
+    o+=`<path d="M${P[0]}C${P[1].map(r1)} ${P[2].map(r1)} ${P[3].map(r1)}${k>.02?`C${r1(tx)} ${r1(top-9*k)} ${r1(tx+hx)} ${r1(top-9*k)} ${r1(tx+hx)} ${r1(top+hy)}`:""}" fill="none" stroke="${STEM[l]}" stroke-width="${[2.6,3,3.7,4.4,4.8][l]*cl(.6+t)}" stroke-linecap="round"/>`;
+  }
+  const ex=tx+hx, ey=top+hy;
+  if(d<3){ /* whole seed */
+    const w=cl(d); o+=`<g transform="translate(${r1(ex)} ${r1(ey)})"><ellipse rx="${r1(6.5+w*2.6)}" ry="${r1(4.8+w*1.6)}" fill="#6f8d3a" stroke="#47601f" stroke-width=".8"/><path d="M-2.5 ${r1(-2.4-w*.8)}h5" stroke="#f4eedd" stroke-width="1.6" stroke-linecap="round"/></g>`;
+    return o;
+  }
+  /* seed leaves */
+  const cs=1-cl((d-8)/3), epi=cl((d-5)/6)*[.16,.24,.3,.32,.34][l];
+  const [cx,cy]=d>5&&!dark?bez(1-epi):[ex,ey], open=dark?16:12+66*cl((d-3.4)/1.6), hang=k*172;
+  if(cs>.05) for(const q of [-1,1]) o+=leaf(cx,cy,hang+q*open,14*cs,5.4,dark?"#d9c069":d<4?"#a5b45c":"#8aa944");
+  /* first true leaves */
+  const g=cl((d-4.8)/5.5), sz=[9,19,27,31,29][l]*g;
+  if(sz>1) for(const q of [-1,1]) o+=leaf(ex,ey,hang*(dark?1:0)+q*(dark?26:66+8*g),sz,sz*(dark?.24:.34),LEAF[l]);
+  /* first three-part leaf */
+  const g3=dark?0:cl((d-9)/5);
+  if(g3>.05){ const n=[0,15,20,23,22][l]*g3, py=ey-13*g3-2;
+    o+=`<path d="M${r1(ex)} ${r1(ey)}L${r1(ex+1)} ${r1(py)}" stroke="${STEM[l]}" stroke-width="2.2" stroke-linecap="round"/>`+leaf(ex+1,py,-64,n*.92,n*.36,LEAF[l])+leaf(ex+1,py,64,n*.92,n*.36,LEAF[l])+leaf(ex+1,py,3,n,n*.38,LEAF[l]); }
+  return o;
+}
+const SKY=["#2f2b26","#b4baa6","#d3d9bf","#ecebc2","#fff0b8"];
+const RAYX=[24,48,72,96];
+function pebbles(){ let o=""; for(let i=0;i<22;i++){ const x=26+(i*37)%68, y=184+(i*53)%92; o+=`<circle cx="${x}" cy="${y}" r="${1+(i%3)*.6}" fill="${i%2?"#74563f":"#47311f"}"/>`; } return o; }
+const PEB=pebbles();
+function roof(l){
+  if(l===0) return `<rect x="-300" y="6" width="720" height="9" fill="#15120f"/>`;
+  let o=`<circle cx="60" cy="-17" r="10" fill="#f0a51e"/>`;
+  RAYX.forEach((x,i)=>{ o+=`<path d="M${x} -1v7" stroke="#c57d00" stroke-width="2.4" stroke-linecap="round"/>`; if(i<l) o+=`<path d="M${x} 21v17" stroke="#c57d00" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".75"/>`; });
+  if(l<4){ const gap=[0,4,8,14][l]; let p=""; for(let x=-160;x<290;x+=gap) p+=`M${x} 9l8 8M${x+8} 9l-8 8`; o+=`<path d="${p}" stroke="#2b2118" stroke-width="1.1"/><path d="M-300 9H420M-300 17H420" stroke="#2b2118" stroke-width="1.6"/>`; }
+  return o;
+}
+function pot(l,d){
+  return `<path d="M14 166H106L96 286H24Z" fill="#b5653c"/><path d="M20 176H100L91.5 280H28.500Z" fill="#5a4030"/>${PEB}<rect x="11" y="164" width="98" height="9" rx="2" fill="${l?"#c9784c":"#a65c37"}"/><rect x="20" y="170" width="80" height="7" fill="#5a4030"/>`+seedling(d,l);
+}
+const scene=(l,d)=>`<svg viewBox="0 -34 120 332" aria-hidden="true"><rect x="-300" y="-300" width="720" height="586" fill="${SKY[l]}"/><rect x="-300" y="286" width="720" height="300" fill="${l?"#a98d5f":"#4b4033"}"/>${roof(l)}${pot(l,d)}</svg>`;
+/* ---------- 3D scene: hand-written WebGL2, no library, works offline ---------- */
+const V={add:(a,b,s=1)=>[a[0]+b[0]*s,a[1]+b[1]*s,a[2]+b[2]*s],dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
+  cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm:a=>{const l=Math.hypot(...a)||1;return [a[0]/l,a[1]/l,a[2]/l]}};
+const Q=Math.SQRT1_2, UX=[Q,0,-Q], VZ=[Q,0,Q], UP=[0,1,0];           // at the start view: right, towards the viewer, up
+const comb=(...t)=>{let o=[0,0,0];for(let i=0;i<t.length;i+=2)o=V.add(o,t[i],t[i+1]);return o};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+/* any surface is a grid of points; normals come from its neighbours */
+function grid(out,f,nu,nv,col,mat){
+  const P=[],N=[],e=1e-3;
+  for(let i=0;i<=nu;i++) for(let j=0;j<=nv;j++){ const u=i/nu,v=j/nv; P.push(f(u,v));
+    const w=cl(u,.004,.996),a=V.add(f(w+e,v),f(w-e,v),-1),b=V.add(f(w,v+e),f(w,v-e),-1); N.push(V.norm(V.cross(a,b))); }
+  const put=k=>{ const c=typeof col==="function"?col(Math.floor(k/(nv+1))/nu,(k%(nv+1))/nv):col; out.push(...P[k],...N[k],...c,mat); };
+  for(let i=0;i<nu;i++) for(let j=0;j<nv;j++){ const a=i*(nv+1)+j,b=a+nv+1; put(a);put(b);put(a+1);put(a+1);put(b);put(b+1); }
+}
+const tube=(out,path,rad,col,nu=16,nv=9,mat=0)=>grid(out,(u,v)=>{ const p=path(u),T=V.norm(V.add(path(u+.01),path(u-.01),-1)),A=V.norm(V.cross(T,VZ)),B=V.cross(T,A),r=rad(u),a=v*6.2832; return comb(p,1,A,Math.cos(a)*r,B,Math.sin(a)*r); },nu,nv,col,mat);
+const blob=(out,c,a,b,d,col,mat=0,nu=12,nv=14)=>grid(out,(u,v)=>{ const t=u*Math.PI,s=v*6.2832; return comb(c,1,a,Math.cos(t),b,Math.sin(t)*Math.cos(s),d,Math.sin(t)*Math.sin(s)); },nu,nv,col,mat);
+function blade(out,o,dir,nor,len,wid,col,droop=.18){
+  if(len<.03) return; dir=V.norm(dir); nor=V.norm(V.add(nor,dir,-V.dot(nor,dir))); const side=V.cross(dir,nor), lite=col.map(x=>x+(1-x)*.28);
+  grid(out,(u,v)=>{ const s=v*2-1,w=wid*Math.pow(Math.max(0,Math.sin(Math.PI*Math.pow(cl(u),.72))),.8); return comb(o,1,dir,len*u,side,s*w,nor,Math.abs(s)*w*.32-droop*len*u*u); },12,8,(u,v)=>Math.abs(v-.5)<.07?lite:col,4);
+}
+const hash=i=>{ const x=Math.sin(i*127.1+11.7)*43758.5453; return x-Math.floor(x); };
+
+/* soil block, front corner cut away so the root can be seen */
+const DEEP=3.95, BASE=.55;
+function outline(h,cut){ const r=h*.24,p=[],arc=(cx,cz,a0)=>{ for(let i=0;i<=8;i++){ const a=a0+i/8*Math.PI/2; p.push([cx+Math.cos(a)*r,cz+Math.sin(a)*r]); } };
+  if(cut) p.push([0,0],[0,h]); else arc(h-r,h-r,0);
+  arc(-h+r,h-r,Math.PI/2); arc(-h+r,-h+r,Math.PI); arc(h-r,-h+r,Math.PI*1.5); if(cut) p.push([h,0]); return p; }
+function prism(out,pts,y0,y1,bev,mS,mT,c){ const n=pts.length;
+  const nr=pts.map((p,i)=>{ const a=pts[(i+n-1)%n],b=pts[(i+1)%n],d=[b[0]-a[0],b[1]-a[1]],l=Math.hypot(...d)||1; return [d[1]/l,-d[0]/l]; });
+  /* outline runs clockwise seen from above, so outward is the reversed normal */
+  const inn=pts.map((p,i)=>[p[0]-nr[i][0]*bev,p[1]-nr[i][1]*bev]), t=(a,b,d,N,m)=>[a,b,d].forEach(q=>out.push(...q,...N,...c,m));
+  for(let i=0;i<n;i++){ const j=(i+1)%n,a=pts[i],b=pts[j],ai=inn[i],bi=inn[j],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz); if(l<1e-4) continue;
+    const N=[dz/l,0,-dx/l],M=V.norm([N[0],1,N[2]]),A=[a[0],y0,a[1]],B=[b[0],y0,b[1]],C=[a[0],y1-bev,a[1]],D=[b[0],y1-bev,b[1]],E=[ai[0],y1,ai[1]],F=[bi[0],y1,bi[1]];
+    t(A,B,C,N,mS);t(C,B,D,N,mS);t(C,D,E,M,mS);t(E,D,F,M,mS);t(E,F,[-.8,y1,-.8],UP,mT); } }
+function blockMesh(h){ const o=[];
+  prism(o,outline(h,true),-DEEP,0,.1,1,2,rgb("#6b4a31"));
+  prism(o,outline(h+.24,false),-DEEP-BASE,-DEEP,.13,3,3,rgb("#cdb98e"));
+  for(let i=0;i<44;i++){ const x=(hash(i)-.5)*1.8*h,z=(hash(i+50)-.5)*1.8*h; if((x>-.3&&z>-.3)||Math.hypot(x,z)<.7) continue; const r=.06+.13*hash(i+99)**2; blob(o,[x,r*.25,z],[r,0,0],[0,r*.7,0],[0,0,r*.9],rgb(["#8a6748","#6a4a33","#a98b68","#c4b196"][i%4]),0,6,7); }
+  for(let i=0;i<36;i++){ const s=.6+(h-.9)*hash(i+7),y=-.5-3.4*hash(i+31),r=.06+.13*hash(i+61)**2; blob(o,i%2?[0,y,s]:[s,y,0],[r,0,0],[0,r*.75,0],[0,0,r],rgb(["#b89a72","#8d6a4a","#cdb893","#5a3f2c"][i%4]),0,6,7); }
+  return new Float32Array(o); }
+
+/* seedling: same growth rules as the flat drawings. Every part is tagged so it can be clicked. */
+const LEAF3=["#e8d27a","#93b850","#69a244","#4c8c35","#3f7a2e"].map(rgb), STEM3=["#f4ebcb","#c9d696","#aeca74","#94b85a","#86a950"].map(rgb);
+function plantMesh(d,l,rootCol="#f4e8cc"){
+  const o=[],a={},parts=[],dark=l===0,F=[.17,0,.17],t=cl((d-2)/12),len=.7*cl(d-2)+[5.7,4.45,3.7,3.2,2.8][l]*(1-Math.pow(1-t,1.8)),y0=-.72;
+  const tag=(id,fn)=>{ const s=o.length/10; fn(); if(o.length/10>s) parts.push({id,s,n:o.length/10-s}); };
+  const at=(h,y,z=0)=>comb(F,1,UX,h,UP,y,VZ,z),s=[.5,.27,.13,.09,.05][l]*t,tx=[.42,.18,.05,0,0][l]*t,top=y0+len;
+  const P=[[0,y0],[s,y0+len*.35],[-s,y0+len*.7],[tx,top]],bez=u=>[0,1].map(k=>(1-u)**3*P[0][k]+3*(1-u)**2*u*P[1][k]+3*(1-u)*u*u*P[2][k]+u**3*P[3][k]);
+  const rc=rgb(rootCol),rl=[.68,.78,.92,1,1][l]*3.05*(1-Math.pow(1-cl((d-1.3)/12.7),2.3)),rw=.055+cl(d/14)*.05;
+  tag("root",()=>{ if(rl<.03) return; const main=u=>at(.07*Math.sin(u*7),y0-rl*u,.02*Math.sin(u*9)); tube(o,main,u=>rw*(1-u*.72),rc,18,8); a.root=main(.6);
+    for(let i=0;i<11;i++){ const f=.1+i*.077,L=cl((rl*(1-f)-.3)*.95,0,2.2)*cl((d-3)/3.5); if(L<.06) continue; const q=i%2,b=main(f),w=.12*hash(i+3);
+      tube(o,u=>[b[0]+(q?L*u:-.06*u),b[1]-L*(.12*u+.42*u*u)+w*Math.sin(u*8)*.4,b[2]+(q?-.06*u:L*u)],u=>.034*(1-u*.7),rc,10,6);
+      if(L>.9) tube(o,u=>[b[0]+(q?L*(.5+.3*u):-.04),b[1]-L*(.165+.36*u),b[2]+(q?-.04:L*(.5+.3*u))],u=>.02*(1-u*.6),rc,6,5); } });
+  const k=(dark?cl((11-d)/5,.45,1):cl((5-d)/1.8))*cl((d-2.2)/.8),hw=.62*k,sr=[.075,.085,.105,.125,.135][l]*cl(.6+t),tipAng=k*172*Math.PI/180,ex=tx+hw,ey=top-.2*k,end=at(ex,ey);
+  if(len>.05){ const pre=k<.02?1:.72,low=u=>u*pre,body=u=>{ if(k<.02) return at(...bez(u)); if(u<pre) return at(...bez(u/pre)); const w=(u-pre)/(1-pre)*Math.PI; return at(tx+hw/2-Math.cos(w)*hw/2,top+Math.sin(w)*.42*k-(1-Math.cos(w))/2*.2*k); };
+    tag("stem",()=>tube(o,u=>body(low(u)),u=>sr*(1-.25*low(u)),STEM3[l],22,10)); if(k>=.02) tag("hook",()=>tube(o,u=>body(cl(pre+u*(1-pre),0,1.01)),u=>sr*(.82-.07*u),STEM3[l],14,10)); }
+  const res=()=>({m:new Float32Array(o),a,parts,low:y0-Math.max(rl,.45)});
+  if(d<3){ const w=cl(d),R=.3+.12*w; a.seed=end; tag("seed",()=>{ blob(o,end,comb(UX,R*1.28),comb(UP,R*.98),comb(VZ,R),rgb("#7b9b3f"),0,16,20); blob(o,comb(end,1,VZ,R*.92,UP,R*.32),comb(UX,.15),comb(UP,.045),comb(VZ,.05),rgb("#f4eedd"),0,8,8); }); return {...res(),top:ey+.5}; }
+  if(k>.05) a.hook=at(tx+hw*.4,top+.38*k); else a.stem=at(...bez(.55));
+  if(dark&&d>=5) a.stem=at(...bez(.5));
+  const Ax=comb(UP,Math.cos(tipAng),UX,Math.sin(tipAng)),cs=1-cl((d-8)/3),epi=dark?0:cl((d-5)/6)*[.16,.24,.3,.32,.34][l],node=d>5&&!dark?at(...bez(1-epi)):end;
+  const open=(dark?20:14+64*cl((d-3.4)/1.6))*Math.PI/180,Sx=V.norm(comb(UX,.8,VZ,k>.3?.95:.55));
+  if(cs>.05){ a.cot=comb(node,1,V.norm(comb(Ax,Math.cos(open),Sx,-Math.sin(open))),.5*cs); tag("cot",()=>{ for(const q of [-1,1]){ const D=V.norm(comb(Ax,Math.cos(open),Sx,q*Math.sin(open))),Lc=.92*cs,Z=V.norm(V.cross(D,V.norm(V.cross(D,Sx)))),W=V.cross(D,Z); blob(o,comb(node,1,D,Lc*.52),comb(D,Lc*.5),comb(W,.27*Math.sqrt(cs)),comb(Z,.12),rgb(dark?"#dcc066":d<4?"#b3c266":"#9aba50"),4,12,14); } }); }
+  const g=cl((d-4.8)/5.5),sz=[.5,1.15,1.65,1.9,1.75][l]*g; let hi=ey+sz*.4;
+  if(sz>.05){ a.leaf=dark?comb(end,1,Ax,sz*.7):comb(end,1,UX,sz*.75,UP,sz*.18); tag("leaf",()=>{ for(const q of [-1,1]){ if(dark){ blade(o,end,comb(Ax,.9,UX,q*.42),VZ,sz,sz*.24,LEAF3[l],.05); continue; }
+    const D=V.norm(comb(UX,q*.9,UP,.42-.12*g,VZ,.12)); tube(o,u=>comb(end,1,D,u*.22*g),u=>.04,STEM3[l],3,6); blade(o,comb(end,1,D,.18*g),D,comb(UP,.8,VZ,.6),sz,sz*.33,LEAF3[l],.22); } }); }
+  const g3=dark?0:cl((d-9)/5);
+  if(g3>.04){ const n=[0,1,1.35,1.55,1.45][l]*g3,pe=.95*g3,D=V.norm(comb(UP,1,VZ,.25)),nd=comb(end,1,D,pe); a.tri=comb(nd,1,UX,-n*.45,UP,n*.25);
+    tag("tri",()=>{ tube(o,u=>comb(end,1,D,pe*u),u=>.05,STEM3[l],6,7); for(const q of [-1,1]) blade(o,nd,comb(UX,q*.85,UP,.38,VZ,.25),comb(UP,.6,VZ,.8),n*.95,n*.36,LEAF3[l],.12); blade(o,nd,comb(UP,.95,VZ,.25,UX,.05),comb(VZ,1,UP,.2),n*1.05,n*.4,LEAF3[l],.05); }); hi=ey+pe+n; }
+  return {...res(),top:Math.max(hi,top+.45*k)};
+}
+const camera=(az,el)=>{ const F=[Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)],R=[Math.cos(az),0,-Math.sin(az)]; return {R,F,U:V.cross(F,R)}; };
+const AZ=Math.PI/4, EL=.5, MAIN=3.3, SMALL=2.65, GAP=7.5;
+const meshes={big:blockMesh(MAIN),small:blockMesh(SMALL)};
+let GL=null;
+function initGL(){
+  const cv=document.createElement("canvas"),gl=cv.getContext("webgl2",{antialias:true,alpha:true,premultipliedAlpha:true}); if(!gl) return null;
+  const VS=`#version 300 es
+layout(location=0) in vec3 p;layout(location=1) in vec3 n;layout(location=2) in vec4 c;uniform vec3 R,U,F,C,O;uniform vec2 H;uniform float Z;uniform vec3 LR,LU,LF;out vec3 wp,wn,sc;out vec4 vc;
+void main(){vec3 q=p+O-C;gl_Position=vec4(dot(q,R)/H.x,dot(q,U)/H.y,-dot(q,F)/Z,1.);wp=p;wn=n;vc=c;vec3 s=p+n*.03;sc=vec3(dot(s,LR)/8.,dot(s,LU)/8.,-dot(s,LF)/20.)*.5+.5;}`;
+  const FS=`#version 300 es
+precision highp float;precision highp sampler2DShadow;in vec3 wp,wn,sc;in vec4 vc;uniform vec3 F,LF;uniform float sun,amb,lev,shad,hi,ss;uniform vec3 ambc;uniform sampler2DShadow sm;out vec4 o;
+float h(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float ns(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fb(vec3 p){return ns(p)*.55+ns(p*2.3)*.3+ns(p*5.1)*.15;}
+void main(){float m=vc.a;vec3 c=vc.rgb,N=normalize(wn);if(dot(N,F)<0.)N=-N;float ao=1.;vec3 q=wp+vec3(20.);
+if(m>.5&&m<2.5){float w=wp.y+(fb(q*.9)-.5)*.9;vec3 a=vec3(.36,.245,.165),b=vec3(.54,.375,.245),d=vec3(.69,.52,.35);c=mix(b,a,smoothstep(-1.25,-.85,w));c=mix(d,c,smoothstep(-3.05,-2.6,w));if(m>1.5)c=vec3(.43,.30,.2);
+float g=fb(q*2.4);c*=.76+.48*g;c=mix(c,c*1.22,smoothstep(.68,.8,ns(q*5.)));float e=.05;vec3 k=q*2.1;float z=fb(k);vec3 gr=vec3(fb(k+vec3(e,0,0))-z,fb(k+vec3(0,e,0))-z,fb(k+vec3(0,0,e))-z)/e;N=normalize(N-(gr-dot(gr,N)*N)*.32);
+if(m<1.5&&wp.x>-.05&&wp.z>-.05)ao=mix(.62,1.,smoothstep(0.,1.6,max(wp.x,wp.z)))*mix(.8,1.,smoothstep(-3.95,-3.,wp.y));}
+if(m>2.5&&m<3.5){c*=.93+.14*fb(q*3.);if(wp.y>-4.&&wp.x>0.&&wp.z>0.)ao=mix(.6,1.,smoothstep(0.,1.4,min(wp.x,wp.z)));}
+c=pow(c,vec3(2.2));float sh=1.;if(shad>.5){sh=0.;for(int i=0;i<16;i++){float a=float(i)*2.4,r=sqrt(float(i)+.5)*.0012;sh+=texture(sm,vec3((sc.xy+vec2(cos(a),sin(a))*r)*ss,sc.z-.0018));}sh/=16.;}
+if(lev>.1&&lev<.9){vec2 g=abs(fract(sc.xy*16.)-.5)*2.;float e=1.-sqrt(lev),hole=smoothstep(0.,.35,g.x-e)*smoothstep(0.,.35,g.y-e);sh*=mix(1.,hole/lev,.4);}
+float nl=dot(N,LF),df=max(0.,nl*.85+.15);vec3 li=vec3(1.,.93,.78)*sun*df*sh+ambc*amb*(.62+.38*N.y)*ao;
+if(m>3.5)li+=vec3(.75,.95,.35)*sun*max(0.,-nl)*.4*sh+ambc*amb*.12;li+=ambc*amb*.18*max(0.,dot(N,F));
+vec3 r=c*li;r=r/(1.+.18*r);r=pow(r,vec3(.4545));r=mix(r,vec3(1.,.86,.36),hi*(.3+.55*(1.-max(0.,dot(N,F)))));o=vec4(r,1.);}`;
+  const FD=`#version 300 es
+precision highp float;out vec4 o;void main(){o=vec4(1.);}`;
+  const prog=(a,b)=>{ const p=gl.createProgram(); [[gl.VERTEX_SHADER,a],[gl.FRAGMENT_SHADER,b]].forEach(([t,s])=>{ const x=gl.createShader(t); gl.shaderSource(x,s); gl.compileShader(x); if(!gl.getShaderParameter(x,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); gl.attachShader(p,x); }); gl.linkProgram(p); if(!gl.getProgramParameter(p,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); const u={}; return {p,u:n=>u[n]??(u[n]=gl.getUniformLocation(p,n))}; };
+  const A=prog(VS,FS),D=prog(VS,FD);
+  const mesh=()=>{ const b=gl.createBuffer(),v=gl.createVertexArray(); gl.bindVertexArray(v); gl.bindBuffer(gl.ARRAY_BUFFER,b); [[0,3,0],[1,3,12],[2,4,24]].forEach(([i,n,s])=>{ gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i,n,gl.FLOAT,false,40,s); }); return {n:0,set(a){ gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,a,gl.DYNAMIC_DRAW); this.n=a.length/10; },draw(s=0,n=this.n){ gl.bindVertexArray(v); gl.drawArrays(gl.TRIANGLES,s,n); }}; };
+  const blocks={big:mesh(),small:mesh()}; for(const k in blocks) blocks[k].set(meshes[k]); const plants=L.map(mesh), thumb=mesh();
+  const SM=1536,tex=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,tex); gl.texStorage2D(gl.TEXTURE_2D,1,gl.DEPTH_COMPONENT24,SM,SM);
+  [[gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(x=>gl.texParameteri(gl.TEXTURE_2D,...x));
+  const fb=gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER,fb); gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,tex,0); gl.drawBuffers([gl.NONE]); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
+  const LF=V.norm(comb(UX,-.62,UP,1,VZ,.5)),LR=V.norm(V.cross(UP,LF)),LU=V.cross(LF,LR);
+  const cam=(P,c,C,O,hw,hh,Z)=>{ gl.useProgram(P.p); for(const [n,v] of [["R",c.R],["U",c.U],["F",c.F],["C",C],["O",O],["LR",LR],["LU",LU],["LF",LF]]) gl.uniform3fv(P.u(n),v); gl.uniform2f(P.u("H"),hw,hh); gl.uniform1f(P.u("Z"),Z); };
+  cv.addEventListener("webglcontextlost",()=>{ GL=null; document.body.classList.add("flat"); refresh(true); });
+  /* items: [{p:plantMesh, l:light, O:offset, hi:part}] drawn into a normal 2D canvas */
+  return {render(target,items,{az=AZ,el=EL,C,span,soil="big"}){
+    const w=target.width,h=target.height; if(!w||!h) return; if(cv.width<w||cv.height<h){ cv.width=Math.max(cv.width,w); cv.height=Math.max(cv.height,h); }
+    const c=camera(az,el); gl.bindFramebuffer(gl.FRAMEBUFFER,null); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    for(const it of items){ const plant=soil?plants[it.l]:thumb; if(plant.p!==it.p){ plant.p=it.p; plant.set(it.p.m); } const O=it.O||[0,0,0];
+      if(soil){ gl.bindFramebuffer(gl.FRAMEBUFFER,fb); const sm=items.length>1?SM/2:SM; gl.viewport(0,0,sm,sm); gl.clear(gl.DEPTH_BUFFER_BIT); cam(D,{R:LR,U:LU,F:LF},[0,0,0],[0,0,0],8,8,20); blocks[soil].draw(); plant.draw(); gl.bindFramebuffer(gl.FRAMEBUFFER,null); }
+      gl.viewport(0,0,w,h); cam(A,c,C,O,span/2*w/h,span/2,60); const l=it.l; gl.uniform1f(A.u("ss"),items.length>1?.5:1);
+      gl.uniform1f(A.u("sun"),[0,.5,.82,1.12,1.42][l]);gl.uniform1f(A.u("amb"),[.6,.66,.72,.76,.8][l]);gl.uniform1f(A.u("lev"),l/4);gl.uniform1f(A.u("shad"),soil?1:0);gl.uniform1f(A.u("hi"),0);gl.uniform3fv(A.u("ambc"),l?[.93,1,.98]:[.82,.92,1.1]);
+      if(soil) blocks[soil].draw(); if(!l){ gl.uniform3fv(A.u("ambc"),[1.12,1,.8]); gl.uniform1f(A.u("amb"),.92); } plant.draw();
+      const g=it.hi&&it.p.parts.find(x=>x.id===it.hi); if(g){ gl.uniform1f(A.u("hi"),1); plant.draw(g.s,g.n); } }
+    const x=target.getContext("2d"); x.clearRect(0,0,w,h); x.drawImage(cv,0,cv.height-h,w,h,0,0,w,h); }};
+}
+
+const BOX={0:"40 168 40 40",1:"40 168 40 40",2:"36 172 48 48",3:"20 144 80 80",5:"0 124 120 120",7:"-10 112 140 140",10:"-26 92 172 172",14:"-41 72 202 202"};
+const glyph=(d,l,col,box)=>`<svg viewBox="${box||BOX[d]}" data-day="${d}">${seedling(d===2?2.2:d,l,col)}</svg>`;
+
+try{ GL=initGL(); }catch(e){ console.error("3D is off: "+e.message); }
+if(!GL) document.body.classList.add("flat");
+/* ---------- the interactive scene ---------- */
+const cvs=$("cv"), lens=$("lens"), stage=$("stage"), DPR=()=>Math.min(2,window.devicePixelRatio||1);
+const START={az:AZ,el:EL,zoom:1}; let view={...START}, all=false, picked=null, hover=null;
+const PART={seed:["Seed","A tough coat with the young plant and its stored food inside."],
+  root:["Root","Grows down first. It holds the plant and takes in water."],
+  stem:["Stem","Carries water up and lifts the leaves towards the light."],
+  hook:["Bent tip","The bend protects the soft leaves while they push through soil."],
+  cot:["Seed leaves","Two thick leaves full of stored food. They feed the plant, then shrink."],
+  leaf:["First true leaves","A pair of leaves. In light, they make food for the plant."],
+  tri:["Three-part leaf","The first leaf with three parts. It gives more space to catch light."],
+  soil:["Soil, cut open","Holds water and air. One corner is cut away to show the root."]};
+const DARKPART={leaf:"They stay tiny and yellow. Without light they cannot make food.",stem:"Long, thin and pale. It keeps stretching to look for light.",cot:"Still yellow. They are the only food store, and it is running low."};
+const cache={}; const pm=(d,l)=>{ const k=l; if(!cache[k]||cache[k].d!==d) cache[k]={d,p:plantMesh(d,l)}; return cache[k].p; };
+const fit=c=>{ const r=c.getBoundingClientRect(),w=Math.round(r.width*DPR()),h=Math.round(r.height*DPR()); if(c.width!==w||c.height!==h){ c.width=w; c.height=h; } return r; };
+const oneC=[0,-.25,0], offs=L.map((x,i)=>comb(UX,(i-2)*GAP));
+function frame(){ const r=stage.getBoundingClientRect(),a=r.width/r.height; if(all) return {C:[0,-.3,0],span:Math.max(12.5,38.5/a)/view.zoom,soil:"small"}; const f=picked&&view.zoom>1.3&&pm(shown,light).a[picked],z=cl((view.zoom-1.3)/1.2); return {C:f?comb(oneC,1-z,f,z):oneC,span:Math.max(12.5,10/a)/view.zoom,soil:"big"}; }
+const project=(p,f,r)=>{ const c=camera(view.az,view.el),q=V.add(p,f.C,-1),s=r.height/f.span; return [r.width/2+V.dot(q,c.R)*s,r.height/2-V.dot(q,c.U)*s]; };
+
+let want=0;
+function refresh(full){ if(full) cards3=true; if(!want) want=requestAnimationFrame(()=>{ want=0; draw3(); }); }
+let cards3=true, todo=0, lensKey="";
+function draw3(){
+  if(!GL){ $("flat").innerHTML=scene(light,shown); if(cards3){ document.querySelectorAll(".card .mini").forEach((c,i)=>c.innerHTML=glyph(STAGES[stageIx(shown)].d,i)); cards3=false; } pins(); return; }
+  fit(cvs); const f=frame();
+  GL.render(cvs,all?L.map((x,i)=>({p:pm(shown,i),l:i,O:offs[i],hi:i===light?picked||hover:null})):[{p:pm(shown,light),l:light,hi:hover||picked}],{az:view.az,el:view.el,...f});
+  const p=pm(shown,light),A=p.a,id=picked&&picked!=="soil"&&A[picked]?picked:null,key=[shown,light,id,lens.offsetWidth,DPR()].join();
+  if(key!==lensKey){ lensKey=key; fit(lens); const foc=id?A[id]:A.tri||A.leaf||A.hook||A.cot||A.seed||A.stem,mid=id?foc:shown>=6.5&&light?comb(foc,1,UX,-V.dot(V.add(foc,A.stem||foc,-1),UX)):foc;
+    GL.render(lens,[{p,l:light,hi:id}],{C:mid,span:id?2.6:shown<3?2:shown<5?2.4:light===0?2.4:shown<7?2.6:shown<10?3.6:4.4,el:.42}); }
+  if(cards3){ cards3=false; todo=5; }
+  if(todo){ const i=5-todo--,c=document.querySelectorAll(".card canvas")[i]; fit(c); GL.render(c,[{p:pm(shown,i),l:i}],{C:[0,-.2,0],span:12.3,soil:"small"}); if(todo) refresh(); }   // one small picture per frame keeps the motion smooth
+  pins();
+}
+
+/* labels pinned to the plant */
+function pinList(){ const a=pm(shown,light).a,o=[]; const add=(id,slot)=>{ if(a[id]) o.push([id,slot]); };
+  if(day<3){ add("seed","r1"); add("root","r2"); } else if(day<5){ add("hook","r1"); add("cot","l1"); add("root","r2"); }
+  else if(day<10||light===0){ add("leaf","r1"); if(light===0) add("stem","l1"); else add("cot","l1"); add("root","r2"); }
+  else { add("tri","l1"); add("leaf","r1"); add("root","r2"); }
+  o.push(["soil","l2"]); return o; }
+let pinKey=""; const opened=()=>{ const F=camera(view.az,view.el).F; return F[0]>-.1&&F[2]>-.1&&F[0]+F[2]>.3; };
+function pins(){
+  const r=stage.getBoundingClientRect(),f=frame(),box=$("pins"),svg=$("wires"); let html="",wires="";
+  if(all&&GL){ const key="all"+light+GAP; if(pinKey!==key){ box.innerHTML=L.map((x,i)=>`<button type="button" class="tagpot" data-pot="${i}" aria-pressed="${i===light}">${label(i)}</button>`).join(""); pinKey=key; }
+    [...box.children].forEach((b,i)=>{ const p=project(comb(offs[i],1,UP,-DEEP-BASE,VZ,view.el<1?SMALL*1.2:0),f,r); b.style.left=p[0]+"px"; b.style.top=Math.min(r.height-20,p[1]+16)+"px"; }); svg.innerHTML=""; return; }
+  if(!GL){ box.innerHTML=svg.innerHTML=""; pinKey=""; return; }
+  const list=pinList(),key=list.join()+picked; if(pinKey!==key){ const had=document.activeElement?.dataset?.part; box.innerHTML=list.map(([id,s])=>`<button type="button" class="pin ${s}" data-part="${id}" aria-pressed="${id===picked}">${PART[id][0]}</button>`).join(""); pinKey=key; if(had) box.querySelector(`[data-part="${had}"]`)?.focus({preventScroll:true}); }
+  const c=camera(view.az,view.el),openSide=opened(),m=MAIN,anc={...pm(shown,light).a,soil:c.F[0]>.15?[0,-2.3,2.3]:c.F[2]>.15?[2.3,-2.3,0]:Math.abs(c.F[0])>Math.abs(c.F[2])?[-m,-2,-1.5]:[-1.5,-2,-m]};
+  [...box.children].forEach((b,i)=>{ const [id,s]=list[i],p=project(anc[id],f,r),under=id==="root"||id==="seed"; if((under&&!openSide)||p[0]<0||p[0]>r.width||p[1]<0||p[1]>r.height) return;
+    const x=s[0]==="r"?b.offsetLeft:b.offsetLeft+b.offsetWidth,y=b.offsetTop+b.offsetHeight/2; wires+=`<path d="M${r1(x)} ${r1(y)}L${r1(p[0])} ${r1(p[1])}"/><circle cx="${r1(p[0])}" cy="${r1(p[1])}" r="4.500"/>`; });
+  svg.innerHTML=wires;
+}
+
+/* click test: a ray from the cursor against every triangle, then the nearest thin part */
+function pick(x,y){
+  const r=stage.getBoundingClientRect(),f=frame(),c=camera(view.az,view.el),s=f.span/r.height,O0=comb(f.C,1,c.R,(x-r.width/2)*s,c.U,(r.height/2-y)*s,c.F,30),D=c.F.map(v=>-v); let best={t:1e9};
+  const hit=(m,i,O)=>{ const a=[m[i],m[i+1],m[i+2]],e1=[m[i+10]-a[0],m[i+11]-a[1],m[i+12]-a[2]],e2=[m[i+20]-a[0],m[i+21]-a[1],m[i+22]-a[2]],h=V.cross(D,e2),k=V.dot(e1,h); if(Math.abs(k)<1e-9) return 1e9; const q=V.add(O,a,-1),u=V.dot(q,h)/k; if(u<0||u>1) return 1e9; const g=V.cross(q,e1),v=V.dot(D,g)/k; return v<0||u+v>1?1e9:V.dot(e2,g)/k; };
+  (all?L.map((_,i)=>i):[light]).forEach(l=>{ const O=all?V.add(O0,offs[l],-1):O0,bm=meshes[f.soil],p=pm(shown,l); let bt=1e9; for(let i=0;i<bm.length;i+=30) bt=Math.min(bt,hit(bm,i,O)); if(bt<best.t) best={t:bt,l,id:"soil"};
+    let near=11,nid=null; for(const g of p.parts) for(let i=g.s*10;i<(g.s+g.n)*10;i+=30){ const t=hit(p.m,i,O); if(t<best.t){ best={t,l,id:g.id}; near=0; } else if(near){ const q=[p.m[i]-O[0],p.m[i+1]-O[1],p.m[i+2]-O[2]],dp=V.dot(q,D); if(dp<bt+.25){ const dd=Math.hypot(V.dot(q,c.R),V.dot(q,c.U))/s; if(dd<near){ near=dd; nid=g.id; } } } }
+    if(near>0&&nid&&(best.l===l||best.t>1e8)&&best.id!==nid&&(best.id==="soil"||best.t>1e8)) best={t:bt-.1,l,id:nid}; });
+  return best.t<1e8?best:null;
+}
+function choose(id,l=light){ picked=id; if(l!==light) go(day,l); else { text(); refresh(); } if((id==="root"||id==="seed")&&!all&&!opened()) glide({...START,zoom:view.zoom}); clearTimeout(say); say=setTimeout(()=>$("live").textContent=id?`${PART[id][0]}. ${$("pSay").textContent}`:"",400); }
+
+/* turn, zoom, reset */
+const redraw=()=>{ $("zin").disabled=view.zoom>=4; $("zout").disabled=view.zoom<=.8; refresh(); };
+function turn(dx,dy){ view.az+=dx; if(all) view.az=cl(view.az,AZ-.7,AZ+.7); view.el=cl(view.el+dy,.06,1.4); redraw(); }
+function zoom(k){ view.zoom=cl(view.zoom*k,.8,4); redraw(); }
+function glide(to){ if(calm.matches){ view={...to}; return redraw(); } const a={...view},t0=performance.now(); a.az=to.az+Math.atan2(Math.sin(a.az-to.az),Math.cos(a.az-to.az)); (function st(n){ const p=cl((n-t0)/350),e=p*(2-p); for(const k in to) view[k]=a[k]+(to[k]-a[k])*e; redraw(); if(p<1) requestAnimationFrame(st); })(t0); }
+const ptr=new Map(); let moved=0,pinch=0;
+cvs.addEventListener("pointerdown",e=>{ cvs.setPointerCapture(e.pointerId); ptr.set(e.pointerId,[e.clientX,e.clientY]); if(ptr.size===1) moved=0; pinch=0; stage.classList.add("drag"); });
+cvs.addEventListener("pointermove",e=>{ const o=ptr.get(e.pointerId);
+  if(!o){ if(e.pointerType==="mouse"&&GL){ const r=stage.getBoundingClientRect(),h=pick(e.clientX-r.left,e.clientY-r.top),id=h&&(all?h.l===light:true)&&h.id!=="soil"?h.id:null; cvs.style.cursor=h?"pointer":""; if(id!==hover){ hover=id; refresh(); } } return; }
+  const dx=e.clientX-o[0],dy=e.clientY-o[1]; ptr.set(e.pointerId,[e.clientX,e.clientY]); moved+=Math.abs(dx)+Math.abs(dy);
+  if(ptr.size===2){ const [a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]); if(pinch) zoom(d/pinch); pinch=d; turn(0,dy*.0035); } else if(moved>4) turn(-dx*.009,dy*.007); });
+const up=e=>{ if(!ptr.delete(e.pointerId)) return; if(!ptr.size) stage.classList.remove("drag"); if(e.type==="pointerup"&&moved<=4&&!ptr.size&&GL){ const r=stage.getBoundingClientRect(),h=pick(e.clientX-r.left,e.clientY-r.top); if(h) choose(h.id,h.l); else choose(null); } };
+cvs.addEventListener("pointerup",up); cvs.addEventListener("pointercancel",up); cvs.addEventListener("pointerleave",()=>{ if(hover){ hover=null; refresh(); } });
+cvs.addEventListener("wheel",e=>{ if(document.activeElement!==cvs&&!e.ctrlKey) return; const k=Math.exp(-e.deltaY*.0015),n=cl(view.zoom*k,.8,4); if(Math.abs(n-view.zoom)<.001) return; e.preventDefault(); zoom(k); },{passive:false});
+cvs.addEventListener("keydown",e=>{ const k={ArrowLeft:()=>turn(-.15,0),ArrowRight:()=>turn(.15,0),ArrowUp:()=>turn(0,.12),ArrowDown:()=>turn(0,-.12),"+":()=>zoom(1.2),"=":()=>zoom(1.2),"-":()=>zoom(1/1.2),"0":()=>glide(START),Escape:()=>choose(null)}[e.key]; if(k){ e.preventDefault(); k(); } });
+$("tl").onclick=()=>glide({...view,az:all?cl(view.az-.35,AZ-.7,AZ+.7):view.az-.52}); $("tr").onclick=()=>glide({...view,az:all?cl(view.az+.35,AZ-.7,AZ+.7):view.az+.52}); $("zin").onclick=()=>zoom(1.3); $("zout").onclick=()=>zoom(1/1.3); $("zre").onclick=()=>glide(START);
+const setAll=v=>{ all=v; hover=null; pinKey=""; $("vOne").setAttribute("aria-pressed",!v); $("vAll").setAttribute("aria-pressed",v); stage.classList.toggle("many",v); view={...START}; redraw(); };
+$("vOne").onclick=()=>setAll(false); $("vAll").onclick=()=>setAll(true);
+$("pins").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; if(b.dataset.pot) go(day,+b.dataset.pot); else choose(b.dataset.part===picked?null:b.dataset.part); };
+
+/* the sun: drag up for more light */
+const sunv=$("sunv"), sunin=$("sunin"); const sunAt=e=>{ const r=sunv.getBoundingClientRect(),i=Math.round(cl(1-(e.clientY-r.top)/r.height)*4); if(i!==light) go(day,i); };
+sunv.addEventListener("pointerdown",e=>{ sunv.setPointerCapture(e.pointerId); sunv.dataset.on=1; sunAt(e); sunin.focus({preventScroll:true}); e.preventDefault(); });
+sunv.addEventListener("pointermove",e=>{ if(sunv.dataset.on) sunAt(e); }); ["pointerup","pointercancel"].forEach(t=>sunv.addEventListener(t,()=>delete sunv.dataset.on));
+sunin.oninput=()=>go(day,+sunin.value);
+new ResizeObserver(()=>{ if(innerWidth<700&&all) setAll(false); refresh(true); }).observe(stage);
+
+/* small 3D pictures of every stage on the timeline, drawn once */
+function thumbs(){ [...$("glyphs").children].forEach(c=>{ const d=+c.dataset.day,p=plantMesh(d===2?2.2:d,3,"#c9a877"),lo=p.low,hi=p.top; c.width=c.height=Math.round(64*Math.max(2,DPR())); GL.render(c,[{p,l:4}],{C:[.17,(lo+hi)/2,.17],span:Math.max(1.35,(hi-lo)*1.02+.4),el:.3,soil:null}); }); }
+const nets=l=>{ let o=""; for(let i=0;i<4;i++) o+=`<path d="M${5+i*8} 2v5" class="ry"/>`+(i<l?`<path d="M${5+i*8} 17v8" class="ry"/>`:""); return `<svg class="net" viewBox="0 0 34 27" aria-hidden="true">${o}${l===4?"":`<rect x="1" y="9.500" width="32" height="5" rx="1.500" class="nt" fill-opacity="${[1,.75,.5,.25][l]}"/>`}</svg>`; };
+
+/* ---------- build once ---------- */
+$("rail").style.setProperty("--now",day);
+STAGES.forEach(x=>{
+  $("glyphs").insertAdjacentHTML("beforeend",GL?`<canvas data-day="${x.d}"></canvas>`:glyph(x.d,3,"#a5865a")); const g=$("glyphs").lastElementChild; g.classList.add("at"); g.style.setProperty("--d",x.d);
+  $("labels").insertAdjacentHTML("beforeend",`<button type="button" class="at" style="--d:${x.d}" data-day="${x.d}"><b>Day ${x.d}</b>${x.s}</button>`);
+});
+for(let i=14;i>=0;i--) $("day").insertAdjacentHTML("beforebegin",`<span class="tick at ${STAGES.some(x=>x.d===i)?"":"minor"}" style="--d:${i}" data-t="${i}"></span>`);
+L.forEach((x,i)=>$("pots").insertAdjacentHTML("beforeend",`<button type="button" class="card" data-i="${i}" style="--sky:${SKY[i]}"><span>Seed ${i+1}<b>${label(i)}</b>${nets(i)}</span><span class="mini">${GL?"<canvas></canvas>":""}</span></button>`));
+if(GL) thumbs();
+$("seedName").textContent=LAB.seed+(LAB.seedConfirmed?"":" (to be confirmed)");
+const FLOW=[[1,"Water enters","The seed swells."],[2,"Enzymes wake","Stored food breaks down."],[3,"Root comes out","It takes in water."],[5,"Shoot rises","The seed leaves open."],[8,"Photosynthesis","The plant makes its own food."]];
+const FB=["36 160 48 48","36 160 48 48","36 166 48 48","4 120 112 112","-14 104 148 148"];
+$("flow").innerHTML=FLOW.map((f,i)=>`<li><svg viewBox="${FB[i]}" preserveAspectRatio="xMinYMax meet" aria-hidden="true">${seedling([0.4,1.2,2.2,5,8][i],3)}</svg><div class="ground"><h3>${i+1}. ${f[1]}</h3><p>${f[2]}</p></div></li>`).join("");
+
+const PARTS=[["Seed coat","The tough outer skin. It protects the seed until water softens it."],["Stored food","Two thick seed leaves (cotyledons) full of food. They feed the seedling before it can use light."],["Young root","This part (the radicle) comes out first and takes in water."],["Young shoot","This part (the plumule) grows up and becomes the stem and leaves."]];
+$("parts").innerHTML=PARTS.map((p,i)=>`<button type="button" data-p="${i}">${p[0]}</button>`).join("");
+function drawPart(){ document.querySelectorAll("#seedcut .part").forEach(g=>g.classList.toggle("dim",+g.dataset.p!==part)); [...$("parts").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===part)); $("partSay").textContent=PARTS[part][1]; }
+const pickPart=e=>{ const b=e.target.closest("[data-p]"); if(b){ part=+b.dataset.p; drawPart(); } };
+$("parts").onclick=$("seedcut").onclick=pickPart;
+
+const chips=`${L.map((x,i)=>`<button type="button" data-i="${i}">${label(i)}</button>`).join("")}`;
+$("cellLights").innerHTML=chips; document.querySelectorAll('[data-q="2"],[data-q="3"]').forEach(x=>x.innerHTML=chips);
+const CELL=["No light arrives, so chlorophyll does not form and no sugar is made.","A little light arrives. The cell makes a little sugar.","More light arrives. The cell makes more sugar.","Plenty of light arrives. The cell makes sugar quickly.","Very strong light. The cell may already be working near its limit."];
+function drawCell(){
+  const bodies=[[150,96],[214,72],[292,74],[364,98],[384,160],[350,216],[270,236],[190,222],[138,166]];
+  let o=`<rect x="92" y="36" width="336" height="232" rx="34" fill="${["#efe9cf","#e2ebc8","#d6e6b8","#cbe0a9","#c4dba0"][light]}" stroke="#5f7d33" stroke-width="8"/><path d="M190 118q70-26 130 4 34 44-10 72-66 22-122-6-32-38 2-70Z" fill="#f7f8ee" stroke="#a9b98a" stroke-width="2"/><text x="256" y="161" class="keep" text-anchor="middle">Water store</text>`;
+  bodies.forEach(([x,y],i)=>o+=`<g transform="translate(${x} ${y}) rotate(${i*40})"><ellipse rx="21" ry="12.500" fill="${LEAF[light]}"/>${light?`<path d="M-11 -3h22M-11 3h22" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>`:""}</g>`);
+  for(let i=0;i<4;i++) if(i<light) o+=`<path d="M${8+i*8} ${58+i*46}l56 20m-13 -13l13 13l-18 4" style="stroke:var(--c4)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  o+=`<text x="8" y="${light?34:150}" font-size="16" font-weight="600">${light?"Light in":"No light"}</text>`;
+  for(let i=0;i<4;i++) if(i<light) o+=`<path d="M462 ${84+i*40}l15 -8.500 15 8.500v17l-15 8.500-15 -8.500z" style="fill:var(--sheet);stroke:var(--leaf)" stroke-width="3"/>`;
+  o+=`<text x="516" y="56" text-anchor="end" font-size="16" font-weight="600">${light?"Sugar":"No sugar"}</text>`;
+  $("cell").innerHTML=o; $("cellSay").textContent=CELL[light];
+}
+
+/* ---------- charts ---------- */
+const has=v=>v!==null&&v!==undefined&&v!=="", val=v=>has(v)?String(v):"—";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LINE=[0,1,2,3,4].map(i=>`var(--c${i})`), DASH=["2 5","9 5","","14 4 3 4",""];
+function nice(m){ const p=10**Math.floor(Math.log10(m)); return [1,2,5,10].map(x=>x*p).find(x=>x>=m); }
+function drawSat(){
+  const pts=L.map((x,i)=>({i,x:70+i*102,v:x.dryMg})), real=pts.some(p=>has(p.v)); let o=`<path d="M46 14V250H510" fill="none" style="stroke:var(--ink)" stroke-width="1.5"/>`;
+  pts.forEach(p=>o+=`<text x="${p.x}" y="272" text-anchor="middle" font-size="14">${["Dark","25%","50%","75%","Full sun"][p.i]}</text>`);
+  const mark=()=>{ if(guess!==null){ const x=pts[guess].x; o+=`<path d="M${x} 20V250" style="stroke:var(--ink)" stroke-width="2"/><text x="${guess>2?x-7:x+7}" y="240" text-anchor="${guess>2?"end":"start"}" font-size="14" font-weight="600">Your guess</text>`; } };
+  if(real) mark();
+  if(real){ const mx=nice(Math.max(...pts.filter(p=>has(p.v)).map(p=>+p.v))); o+=`<text x="40" y="26" text-anchor="end" font-size="13">${mx}</text>`;
+    pts.filter(p=>has(p.v)).forEach(p=>{ const y=250-p.v/mx*226; o+=`<circle cx="${p.x}" cy="${y}" r="7" style="fill:var(--leaf)"/><text x="${p.x}" y="${y-13}" text-anchor="middle" font-size="14" font-weight="600" style="paint-order:stroke;stroke:var(--sheet);stroke-width:6px">${+p.v}</text>`; }); }
+  else o+=`<rect x="300" y="15" width="210" height="234" style="fill:var(--zone)"/><path d="M70 236C130 150 190 84 300 66S420 58 500 57" fill="none" style="stroke:var(--leaf)" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round"/><text x="196" y="190" font-size="15">Light helps</text>`;
+  if(!real){ mark(); o+=`<text x="318" y="100" font-size="15" style="paint-order:stroke;stroke:var(--zone);stroke-width:8px">Little extra gain</text>`; }
+  $("satChart").innerHTML=`<svg class="fig" viewBox="0 0 520 304" role="img" aria-label="${real?"Dry weight on Day 14 for each light condition: "+pts.map(p=>label(p.i)+" "+(has(p.v)?p.v+" mg":"not measured")).join(", "):"Sample curve only. Growth rises with light and then levels off."}"><text x="14" y="132" font-size="14" text-anchor="middle" transform="rotate(-90 14 132)">Dry weight${real?" (mg)":""}</text>${o}<text x="278" y="297" text-anchor="middle" font-size="14">Light condition</text></svg>`;
+  $("satTag").textContent=real?"Measured, one plant per light":"Sample shape, not a result";
+}
+function drawDays(){
+  const all=L.flatMap(x=>x.shoot.filter(has)).map(Number), real=all.length>0; let o=`<path d="M46 14V250H510" fill="none" style="stroke:var(--ink)" stroke-width="1.500"/>`;
+  const X=d=>56+d*28; [0,2,4,6,8,10,12,14].forEach(d=>o+=`<text x="${X(d)}" y="272" text-anchor="middle" font-size="14">${d}</text>`);
+  if(real){ const mx=nice(Math.max(...all)||1); o+=`<text x="40" y="26" text-anchor="end" font-size="13">${mx}</text>`; const ends=[];
+    L.forEach((x,i)=>{ const p=x.shoot.map((v,d)=>has(v)?[X(d),250-v/mx*226]:null).filter(Boolean); if(!p.length) return; o+=`<polyline points="${p.map(a=>a.map(r1)).join(" ")}" fill="none" style="stroke:${LINE[i]}" stroke-width="3" stroke-dasharray="${DASH[i]}"/>`; ends.push([i,...p.at(-1)]); });
+    ends.sort((a,b)=>a[2]-b[2]); let last=-99; ends.forEach(([i,x,y])=>{ y=Math.max(y,last+16); last=y; o+=`<text x="${r1(x+7)}" y="${r1(y+5)}" font-size="13" font-weight="600" style="fill:${LINE[i]}">${label(i).replace(" light","")}</text>`; }); }
+  else { for(let y=60;y<240;y+=47) o+=`<path d="M46 ${y}H510" style="stroke:var(--grid)"/>`; o+=`<text x="278" y="140" text-anchor="middle" font-size="16">Lines appear when daily heights are added.</text>`; }
+  $("dayChart").innerHTML=`<svg class="fig" viewBox="0 0 520 304" role="img" aria-label="${real?"Shoot height by day for each light condition. Values are in data.js.":"Empty chart. No daily heights yet."}"><text x="14" y="132" font-size="14" text-anchor="middle" transform="rotate(-90 14 132)">Shoot height (cm)</text>${o}<text x="278" y="297" text-anchor="middle" font-size="14">Day</text></svg>`;
+  $("dayTag").textContent=real?"Measured, one plant per light":"No readings yet";
+}
+$("row").innerHTML=L.map((x,i)=>`<svg viewBox="0 18 120 158" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${seedling(14,i).replace(/#f0e7c8/g,"#d3c48c").replace(/#e2cf80/g,"#cdb655")}</svg>`).join("");
+$("hHead").innerHTML=`<tr><td></td>${L.map((x,i)=>`<th scope="col">${label(i)}</th>`).join("")}</tr>`;
+$("hRows").innerHTML=[["Height, cm",x=>x.shoot[14]],["Stem, mm",x=>x.stemMm],["Leaf colour",x=>x.leafColour]].map(r=>`<tr><th scope="row">${r[0]}</th>${L.map(x=>`<td>${esc(val(r[1](x)))}</td>`).join("")}</tr>`).join("");
+
+/* setup figure */
+{ let o=`<rect width="700" height="330" rx="10" fill="#fff0b8"/><rect y="276" width="700" height="54" fill="#a98d5f"/><circle cx="350" cy="34" r="19" fill="#f0a51e"/><text x="380" y="39" font-size="15">Same sun for all</text>`;
+  L.forEach((x,i)=>{ const X=70+i*140;
+    if(i===0) o+=`<rect x="${X-58}" y="84" width="116" height="192" fill="#2f2b26"/>`;
+    else if(i<4){ const gap=[0,6,11,18][i]; let p=""; for(let q=-56;q<=52;q+=gap) p+=`M${X+q} 88l10 12M${X+q+10} 88l-10 12`; o+=`<path d="${p}" stroke="#2b2118" stroke-width="1.300"/><path d="M${X-60} 88H${X+64}M${X-60} 100H${X+64}M${X-58} 88V276M${X+60} 88V276" stroke="#2b2118" stroke-width="2.200" fill="none"/>`; }
+    o+=`<g transform="translate(${X-37} 98) scale(.62)">${pot(i,14)}</g><text x="${X}" y="298" text-anchor="middle" font-size="15" font-weight="600">${["Closed box","25% light","50% light","75% light","No net"][i]}</text><text x="${X}" y="317" text-anchor="middle" font-size="14">Seed ${i+1}</text>`; });
+  $("setupFig").innerHTML=o; }
+
+/* table and CSV */
+const cols=x=>[x.lux,x.germinatedDay,x.shoot[14],x.rootCm,x.leaves[14],x.dryMg];
+$("rows").innerHTML=L.map((x,i)=>`<tr><th scope="row">${label(i)}</th>${cols(x).map(v=>`<td>${esc(val(v))}</td>`).join("")}</tr>`).join("");
+$("dataNote").textContent=L.some(x=>cols(x).some(has))?"“—” means not measured yet.":"No readings yet. “—” will be replaced by the student’s own measurements.";
+$("csv").onclick=()=>{ const t=["Light,Lux,Germinated on day,Shoot Day 14 (cm),Root (cm),Leaves Day 14,Dry weight (mg)",...L.map((x,i)=>[label(i),...cols(x).map(v=>has(v)?v:"")].join(","))].join("\r\n");
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"})); a.download="seed-light-lab-readings.csv"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); };
+
+/* ---------- update ---------- */
+let lastCards=0;
+function paint(d){ shown=d; const n=performance.now(); if(Number.isInteger(d)||n-lastCards>220){ cards3=true; lastCards=n; } refresh(); }
+let raf=0;
+function grow(){ cancelAnimationFrame(raf); if(calm.matches){ shown=day; return paint(day); }
+  const from=shown,to=day,t0=performance.now(),ms=cl(Math.abs(to-from)*120,220,700);
+  (function step(n){ const p=cl((n-t0)/ms); shown=from+(to-from)*p*(2-p); paint(shown); if(p<1) raf=requestAnimationFrame(step); else shown=to; })(t0); }
+function text(){
+  const k=stageIx(day), st=STAGES[k], nx=STAGES[k+1], dk=light===0;
+  document.body.style.setProperty("--l",light); $("stage").style.setProperty("--sky",SKY[light]); $("lens").style.setProperty("--sky",SKY[light]);
+  $("sunin").value=light; $("sunin").setAttribute("aria-valuetext",label(light)); [...$("sunv").querySelectorAll("span")].forEach((x,i)=>x.classList.toggle("on",4-i===light));
+  $("bigPct").textContent=L[light].pct+"%"; $("bigNet").innerHTML=nets(light); $("bigSay").textContent=light===0?"No light. Closed box.":light===4?"Full sun. No net.":"of the sun, under a shade net.";
+  if(picked&&picked!=="soil"&&!pm(day,light).parts.some(x=>x.id===picked)) picked=null;
+  $("pName").textContent=picked?PART[picked][0]+".":"Click a part of the plant."; $("pSay").textContent=picked?(dk&&day>=5&&DARKPART[picked]||PART[picked][1]):"Its story appears here, and the close-up moves to it.";
+  $("rail").style.setProperty("--now",day); $("day").value=day; $("day").setAttribute("aria-valuetext",`Day ${day}, ${st.s}`);
+  $("knob").style.setProperty("--d",day); $("knob").textContent=day;
+  document.querySelectorAll(".tick").forEach(t=>t.classList.toggle("on",+t.dataset.t<=day));
+  [...$("glyphs").children].forEach(g=>g.classList.toggle("on",+g.dataset.day<=day));
+  [...$("labels").children].forEach((b,i)=>i===k?b.setAttribute("aria-current","step"):b.removeAttribute("aria-current"));
+  document.querySelectorAll(".card").forEach((b,i)=>b.setAttribute("aria-pressed",i===light));
+  [...$("cellLights").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===light));
+  $("sDay").textContent=`Day ${day} of 14`; $("sPot").textContent=`Seed ${light+1}, ${label(light).toLowerCase()}`;
+  $("sStage").textContent=st.s; $("mStage").textContent=st.s;
+  $("sSee").textContent=dk&&st.dsee||st.see; $("sInside").textContent=dk&&st.din||st.in;
+  const [what,why]=EFFECT[light][period(day)];
+  $("uHead").textContent=light===0?"In the dark":light===4?"In full sun":`Under ${L[light].pct}% light`; $("uWhat").textContent=what; $("uWhy").textContent=why;
+  $("sNext").textContent=nx?`Next: ${nx.s.toLowerCase()}, around Day ${nx.d}.`:"This is the last day of the experiment.";
+  $("prev").disabled=day===0; $("nextb").disabled=!nx;
+  const x=L[light]; $("statHead").textContent=`Readings, Seed ${light+1}, Day ${day}`;
+  $("stats").innerHTML=[["Germinated on",x.germinatedDay,""],["Shoot length",x.shoot[day],"cm"],["Root, Day 14",x.rootCm,"cm"],["Leaves",x.leaves[day],""]].map(s=>`<div><dt>${s[0]}</dt><dd>${has(s[1])?`${esc(s[1])} <small>${s[2]}</small>`:`—`}</dd></div>`).join("");
+  $("cmpDay").textContent=`Day ${day}`;
+  $("cmp").innerHTML=L.map((x,i)=>`<figure>${has(x.photos[day])?`<img src="photos/${encodeURIComponent(x.photos[day])}" alt="Seed ${i+1}, ${label(i)}, Day ${day}">`:`<div class="slot">Photo to add<br>Day ${day}</div>`}<figcaption><b>${label(i)}</b>Seed ${i+1}</figcaption></figure>`).join("");
+  drawCell();
+}
+let say=0;
+function go(d,l=light){ day=cl(Math.round(d),0,14); light=l; text(); grow(); clearTimeout(say); if(!timer) say=setTimeout(()=>$("live").textContent=`Day ${day}, ${label(light)}: ${$("sStage").textContent}. ${$("uWhat").textContent} Why: ${$("uWhy").textContent}`,500); }
+
+function btn(){ $("play").innerHTML=timer?`<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 0h4v14H1zM9 0h4v14H9z"/></svg>Pause`:`<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 0l12 7-12 7z"/></svg>${day===14?"Replay":"Play"}`; }
+function stop(){ clearInterval(timer); timer=null; btn(); }
+$("play").onclick=()=>{ if(timer) return stop(); if(day===14){ shown=0; go(0); } timer=setInterval(()=>{ go(day+1); if(day>=14) stop(); },1000); btn(); };
+const user=d=>{ if(timer) stop(); go(d); btn(); };
+$("day").oninput=e=>user(+e.target.value);
+$("labels").onclick=$("glyphs").onclick=e=>{ const b=e.target.closest("[data-day]"); if(b) user(+b.dataset.day); };
+$("prev").onclick=()=>{ const k=stageIx(day); user(STAGES[k].d<day?STAGES[k].d:STAGES[Math.max(0,k-1)].d); };
+$("nextb").onclick=()=>user((STAGES[stageIx(day)+1]||STAGES.at(-1)).d);
+$("pots").onclick=$("cellLights").onclick=e=>{ const b=e.target.closest("[data-i]"); if(b) go(day,+b.dataset.i); };
+
+/* challenges */
+const jump=(id,t)=>`<br><button type="button" class="link" data-go="${id}">${t}</button>`;
+document.querySelectorAll("[data-q]").forEach(c=>{ [...c.children].forEach(b=>b.setAttribute("aria-pressed",false));
+  c.onclick=e=>{ const b=e.target.closest("button"); if(!b) return; [...c.children].forEach(x=>x.setAttribute("aria-pressed",x===b)); const i=[...c.children].indexOf(b);
+    if(c.dataset.q==="1") $("a1").innerHTML=(i===0?"Yes, that is what we expect. ":"We expect the other one. ")+"Seedlings in the dark stretch to look for light. The real heights will confirm it."+jump("lab","See Day 7 in the lab");
+    if(c.dataset.q==="2") $("a2").innerHTML=`You chose ${label(i).toLowerCase()}. Compare stem, leaf colour and dry weight, not only height. The answer comes with the real readings.`+jump("saturation","See what we compare");
+    if(c.dataset.q==="3"){ guess=i; drawSat(); $("a3").innerHTML=`Your guess, ${label(i).toLowerCase()}, is now marked on the graph. Check it when the real readings are added.`+jump("saturation","See the graph"); } }; });
+$("try").addEventListener("click",e=>{ const b=e.target.closest("[data-go]"); if(!b) return; if(b.dataset.go==="lab") user(7); $(b.dataset.go).scrollIntoView(); });
+
+/* theme: system setting first, then the visitor's choice */
+const root=document.documentElement, sys=matchMedia("(prefers-color-scheme: dark)");
+let saved=null; try{ saved=localStorage.getItem("seedlab-theme"); }catch(e){}
+const theme=t=>{ root.dataset.theme=t; $("mode").setAttribute("aria-checked",t==="dark"); };
+theme(root.dataset.theme);
+$("mode").onclick=()=>{ saved=root.dataset.theme==="dark"?"light":"dark"; theme(saved); try{ localStorage.setItem("seedlab-theme",saved); }catch(e){} };
+sys.addEventListener("change",e=>{ if(!saved) theme(e.matches?"dark":"light"); });
+
+/* mark the section on screen in the menu */
+const links=[...document.querySelectorAll(".menu nav a")], seen=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) links.forEach(a=>a.hash==="#"+e.target.id?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current")); }),{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("main section").forEach(x=>seen.observe(x));
+
+btn(); drawPart(); drawSat(); drawDays(); text(); paint(day);
+</script>
+</body>
+</html>
