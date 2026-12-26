@@ -13,21 +13,22 @@ document.documentElement.dataset.theme=t})();
 <style>
 /* light theme */
 :root{--husk:#f1f2e6;--sheet:#fbfbf5;--line:#cfd0ba;--edge:#7c7f66;--ink:#2b2118;--soft:#5b5142;--leaf:#35602a;--hover:#e3e5cf;--rail:#c9c8ae;--dot:#6f7159;--band:#3a2a1e;--try:#dfe6c6;--tryline:#aab48a;--tryedge:#5f6a43;
-  --whybg:#fdeec2;--whyline:#d9a640;--zone:#f1f2e6;--grid:#d9dac6;--c0:#2b2118;--c1:#8a5a3a;--c2:#5f7124;--c3:#35602a;--c4:#985a00;
+  --whybg:#fdeec2;--whyline:#d9a640;--zone:#e3e6d0;--grid:#d9dac6;--c0:#2b2118;--c1:#8a5a3a;--c2:#5f7124;--c3:#35602a;--c4:#985a00;
   --go:#35602a;--gohover:#284b1f;--soil2:#5a4030;--cream:#f4eedd;--glow:#e2ecc4;color-scheme:light;
   --font:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
 :root[data-theme=dark]{--husk:#1a1612;--sheet:#241f19;--line:#40382d;--edge:#918a74;--ink:#f3eddf;--soft:#c2b8a4;--leaf:#a8cf78;--hover:#332c23;--rail:#4c4436;--dot:#a59c86;--band:#33251a;--try:#252a1a;--tryline:#4b5436;--tryedge:#8f9a6e;
   --whybg:#40310f;--whyline:#a87d22;--zone:#302a21;--grid:#40382d;--c0:#f3eddf;--c1:#dda27c;--c2:#c3d57c;--c3:#7fc36c;--c4:#f0b04a;
   --go:#3f7032;--gohover:#4b833c;--soil2:#8f6c50;--glow:#2a2b19;color-scheme:dark}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;font-family:var(--font)}
+button,input,select,textarea,table,svg text{font-family:inherit}
 body{margin:0;background:var(--husk);color:var(--ink);font:14px/1.5 var(--font);-webkit-text-size-adjust:100%}
 h1,h2,h3{font-family:var(--font);line-height:1.1;margin:0;text-wrap:balance}
 h1{font-weight:700;font-size:clamp(23px,2.2vw,31px);letter-spacing:-.015em}
-h2{font-weight:700;font-size:clamp(21px,2vw,27px);letter-spacing:-.01em}
-h3{font-weight:600;font-size:16px}
+h2{font-weight:700;font-size:clamp(22px,1.9vw,26px);line-height:1.2;letter-spacing:-.01em}
+h3{font-weight:600;font-size:16px;line-height:1.25}
 p{margin:0;max-width:64ch}
-.wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+.wrap{max-width:1520px;margin:0 auto;padding:0 20px}
 .soft{color:var(--soft)}.small{font-size:13px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 button{font:600 14px/1.2 var(--font);color:var(--ink);cursor:pointer}
@@ -43,8 +44,8 @@ nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:5px
 nav a:focus-visible{outline-offset:-3px}
 
 section{scroll-margin-top:48px}
-.block{padding:68px 0}
-.lead{margin-top:12px;color:var(--soft);font-size:15px}
+.block{padding:56px 0}
+.lead{margin-top:8px;color:var(--soft);font-size:14px}
 
 /* lab */
 #lab{padding:18px 0 48px}
@@ -67,7 +68,7 @@ section{scroll-margin-top:48px}
 .tick{top:13px;width:14px;height:14px;border-radius:50%;background:var(--husk);border:3px solid var(--edge)}
 .tick.minor{top:18px;width:4px;height:4px;border:0;background:var(--dot)}
 .tick.on{border-color:var(--leaf);background:var(--husk)}.tick.minor.on{background:var(--husk)}
-.knob{top:0;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--husk);font:700 15px/40px var(--font);text-align:center;pointer-events:none}
+.knob{top:0;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--husk);font:700 16px/40px var(--font);text-align:center;pointer-events:none}
 #day{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;-webkit-appearance:none;appearance:none}
 #day::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px}
 #day::-moz-range-thumb{width:40px;height:40px;border:0}
@@ -84,20 +85,20 @@ section{scroll-margin-top:48px}
 .steps{display:none}
 
 .why{background:var(--whybg);border:1px solid var(--whyline);border-radius:10px}
-.why h4{margin:0 0 2px;font-size:14px;font-weight:700}.why h4 span{font-weight:400;font-size:12px}.why p,.under p{line-height:1.4}.under h3{font-size:15px;margin-bottom:3px}
+.why h4{margin:0 0 2px;font-size:14px;font-weight:700}.why h4 span{font-weight:400;font-size:12px}.why p,.under p{line-height:1.4}.under h3{font-size:16px;margin-bottom:3px}
 .where{font-size:13px}.next{font-size:12px;color:var(--soft)}
 .note{font-size:13px;color:var(--soft)}.note b{color:var(--ink)}
 
 /* germination band */
 .band{background:var(--band);color:var(--cream)}
-.flow{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr)}
+.flow{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr)}
 .flow li{padding-right:18px}
 .flow svg{display:block;height:170px;width:100%}
 .flow .ground{border-top:3px solid #9c7a55;padding-top:14px;margin-right:-18px;padding-right:18px}
 .flow h3{margin-bottom:4px}.flow p{color:#dccfb8;font-size:14px}
 
 /* inside */
-.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:36px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px 56px;margin-top:28px}
 .two>*{min-width:0}
 .fig{display:block;width:100%;height:auto;margin:14px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -108,44 +109,45 @@ section{scroll-margin-top:48px}
 .part{transition:opacity .2s;cursor:pointer}.dim{opacity:.45}
 
 /* photos */
-.photos{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:32px}
+.day14{display:grid;grid-template-columns:minmax(200px,3fr) minmax(0,10fr);gap:24px 40px}
+.photos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .photos figure{margin:0}
-.slot{aspect-ratio:4/5;border:1.5px dashed var(--edge);border-radius:8px;display:grid;place-content:center;text-align:center;padding:10px;color:var(--soft);font-size:13px}
-.photos img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px}
-.photos figcaption{margin-top:8px;font-size:12px}.photos figcaption b{display:block;font:600 14px var(--font)}
+.photos img{display:block;width:100%;height:auto;border-radius:12px;background:var(--rail)}
+.photos .real{aspect-ratio:4/5;object-fit:cover}
+.photos figcaption{margin-top:10px;font-size:12px;line-height:1.4;color:var(--soft)}.photos figcaption b{display:block;font-size:14px;font-weight:600;color:var(--ink)}
 
 /* charts */
 .tag{display:inline-block;margin-top:8px;padding:3px 9px;border:1.5px dashed var(--ink);border-radius:6px;font-size:12px;font-weight:600}
 .fig text{font-family:var(--font);fill:var(--ink);font-size:12.5px}.fig text.keep,#setupFig text{fill:#2b2118}#setupFig{min-width:620px}#setupFig text{font-size:14px}
-.health{margin-top:64px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;align-items:end}
+.health{margin-top:48px;padding-top:40px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;align-items:start}
 .rowplants{padding-left:18%;display:grid;grid-template-columns:repeat(5,1fr);border-bottom:3px solid var(--soil2)}
-.rowplants svg{width:100%;height:210px;display:block}
+.rowplants svg{width:100%;height:180px;display:block}
 
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
-th,td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
-thead th{font-weight:600;font-size:13px;border-bottom:1.5px solid var(--ink)}
-tbody th{font-weight:600;white-space:nowrap}
+th,td{text-align:left;vertical-align:top;line-height:1.4;padding:10px 16px 10px 0;border-bottom:1px solid var(--line)}
+thead th,thead td{font-weight:600;font-size:13px;vertical-align:bottom;border-bottom:1.5px solid var(--ink)}
+tbody th{font-weight:600;white-space:nowrap}tbody tr:hover{background:var(--hover)}.grid{table-layout:fixed;min-width:820px}.grid th:first-child{width:18%;padding-left:8px;position:sticky;left:0;background:var(--sheet)}.grid tbody tr:hover th{background:var(--hover)}
 .health table{table-layout:fixed}.health thead td{width:18%}.health tbody th{white-space:normal;text-align:left}.health td,.health th{text-align:center;padding:9px 4px;font-size:13px}
 .health caption{caption-side:bottom;text-align:left;padding-top:10px;font-size:13px;color:var(--soft)}
 
 /* experiment */
-.facts{display:grid;grid-template-columns:5fr 4fr 3fr;gap:48px;margin-top:32px}
+.facts{display:grid;grid-template-columns:5fr 4fr 3fr;gap:48px;margin-top:24px}
 .facts h3{margin-bottom:8px}
 .facts dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}.facts dt{font-weight:600}.facts dd{margin:0}
-ul.plain{margin:0;padding:0;list-style:none}ul.plain li{padding:7px 0;border-bottom:1px solid var(--line)}
-.how{display:grid;grid-template-columns:7fr 5fr;gap:56px;margin-top:48px;align-items:center}
-.how ol{margin:12px 0 0;padding-left:1.4em}.how li{padding:6px 0 6px 6px}.how li::marker{font:700 14px var(--font);color:var(--leaf)}
+ul.plain{margin:0;padding:0;list-style:none}ul.plain li:first-child{padding-top:0}ul.plain li{padding:6px 0;border-bottom:1px solid var(--line)}
+.how{display:grid;grid-template-columns:7fr 5fr;gap:56px;margin-top:40px;align-items:start}
+.how ol{margin:12px 0 0;padding-left:1.4em}.how li{padding:4px 0 4px 6px}.how li::marker{font:700 14px var(--font);color:var(--leaf)}
 
 /* challenges */
 .try{background:var(--try)}
-.tasks{margin-top:28px;border-top:1.5px solid var(--ink)}
-.task{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px 40px;padding:22px 0;border-bottom:1px solid var(--tryline)}
-.task .say{margin-top:10px;min-height:0}
+.tasks{margin-top:20px;border-top:1.5px solid var(--ink)}
+.task{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px 40px;align-items:center;padding:16px 0;border-bottom:1px solid var(--tryline)}
+.task .say{margin-top:10px;min-height:0}.task .say:empty{display:none}
 .task .chips button{border-color:var(--tryedge)}
 .link{border:0;background:none;padding:10px 0;text-decoration:underline;text-underline-offset:4px;min-height:44px}
 
-.uses{display:flex;flex-wrap:wrap;gap:8px 40px;margin-top:10px;font:600 15px var(--font)}
+.uses{display:flex;flex-wrap:wrap;gap:8px 40px;margin-top:10px;font:600 14px var(--font)}
 .end{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:44px}
 .end h3{margin-bottom:6px}
 footer{background:var(--band);color:#dccfb8;padding:22px 0;font-size:13px}
@@ -158,14 +160,15 @@ footer{background:var(--band);color:#dccfb8;padding:22px 0;font-size:13px}
 @media(max-width:900px){
   .wrap{padding:0 20px}
   .fig text{font-size:14px}
-  .block{padding:60px 0}
+  .block{padding:44px 0}
+  .day14{grid-template-columns:minmax(0,1fr)}
   .two,.facts,.how,.health,.end,.task{grid-template-columns:minmax(0,1fr);gap:32px}.task{gap:12px}
   .flow{grid-template-columns:1fr;margin-top:24px}
   .flow li{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:0;border-top:1px solid #6b523d}
   .flow svg{height:104px}.flow .ground{border:0;margin:0;align-self:center;padding:12px 0}
 }
 @media(max-width:600px){
-  .photos{grid-template-columns:1fr 1fr}
+  .photos{grid-template-columns:repeat(5,148px);gap:10px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -20px;padding:4px 20px 10px;scroll-padding:20px}.photos figure{scroll-snap-align:start}
   .rowplants{padding-left:25%}.health thead td{width:25%}.rowplants svg{height:84px}
   .fig text{font-size:19.5px}
 }
@@ -192,7 +195,7 @@ footer{background:var(--band);color:#dccfb8;padding:22px 0;font-size:13px}
 .menu .mode{flex-direction:column;gap:3px;margin-top:auto;font-size:12px;padding:6px 0;min-height:44px}
 section{scroll-margin-top:0}
 #lab{padding:12px 20px 14px;background:radial-gradient(90% 80% at 45% 30%,var(--glow),transparent 75%)}
-.dash{display:grid;grid-template-columns:204px minmax(0,1fr) 344px;grid-template-rows:minmax(306px,1fr) auto auto;gap:8px 16px;height:clamp(618px,calc(100vh - 26px),900px);max-width:1640px;margin:0 auto}
+.dash{display:grid;grid-template-columns:204px minmax(0,1fr) 344px;grid-template-rows:minmax(306px,1fr) auto auto;gap:8px 16px;height:clamp(618px,calc(100vh - 26px),900px);max-width:1480px;margin:0 auto}
 .panel{background:var(--sheet);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 18px -12px #0005}
 .left{display:flex;flex-direction:column;min-width:0;min-height:0;padding-top:4px}
 .left h1{font-size:22px;line-height:1.14}
@@ -222,7 +225,7 @@ section{scroll-margin-top:0}
 .stage.drag #cv{cursor:grabbing!important}
 #flat{display:none;position:absolute;inset:0;overflow:hidden;border-radius:16px}.flat #flat{display:block}.flat #cv,.flat .ctl,.flat .lens,.flat .hint,.flat .partbox,.flat .views{display:none!important}
 #flat svg,.mini svg{width:100%;height:100%;overflow:visible}
-#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#wires{filter:drop-shadow(0 0 .7px var(--husk)) drop-shadow(0 0 .7px var(--husk)) drop-shadow(0 0 .7px var(--husk));position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #wires path{stroke:var(--ink);stroke-width:1.2;fill:none;paint-order:stroke}#wires circle{fill:#f0a51e;stroke:var(--ink);stroke-width:1.6}
 #pins button{position:absolute}
 .pin{min-height:36px;padding:6px 13px;border:1px solid var(--line);border-radius:18px;background:var(--sheet);font-size:13px;box-shadow:0 5px 14px -8px #0007;max-width:38%}
@@ -255,11 +258,11 @@ section{scroll-margin-top:0}
 .cards{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 96px;align-items:center;height:98px;padding:0 6px 0 14px;text-align:left;font-weight:400;font-size:12px;color:var(--soft);background:var(--sheet);border:1px solid var(--line);border-radius:16px}
 .card:hover{border-color:var(--ink)}.card[aria-pressed=true]{border-color:var(--leaf);box-shadow:inset 0 0 0 2px var(--leaf)}
-.card b{display:block;font-size:15px;color:var(--ink);margin-bottom:5px}.card .net{margin-bottom:4px;width:30px}
+.card b{display:block;font-size:16px;color:var(--ink);margin-bottom:5px}.card .net{margin-bottom:4px;width:30px}
 .card .mini{display:block;width:96px;height:96px;border-radius:50%;overflow:hidden;position:relative}
 .card .mini::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--sky)}
 .card canvas{position:relative;display:block;width:100%;height:100%}
-.note{max-width:1640px;margin:8px auto 0}
+.note{max-width:1480px;margin:8px auto 0}
 @media(min-height:760px) and (min-width:1180px){.info{gap:12px}.info .panel{padding:14px 18px}.why{margin-top:12px}.partbox{margin-top:10px;padding-top:10px}}
 @media(max-width:1240px) and (min-width:1180px){.dash{grid-template-columns:176px minmax(0,1fr) 312px;gap:8px 12px}.left h1{font-size:21px}.info .panel{padding:9px 12px}.card{grid-template-columns:minmax(0,1fr) 76px;padding-left:10px}.card .mini{width:76px;height:76px}.dial{grid-template-columns:70px 1fr;gap:8px}.big strong{font-size:36px}.labels button:nth-child(-n+4){font-size:12px}#lab{padding-inline:12px}}
 @media(max-width:1179px){
@@ -280,6 +283,7 @@ section{scroll-margin-top:0}
   .info{display:flex}.cards{gap:5px}.card b{font-size:12px;margin-bottom:3px}.card .mini{width:60px;height:60px}.card{border-radius:12px;font-size:12px;padding:4px 0 10px}.card b{letter-spacing:-.01em}
   .stage{height:350px}.stage::before{height:auto;width:92%}.pin{padding:6px 10px;font-size:12px}.pin.r1{top:19%}.pin.l1{top:27%}.pin.r2{top:64%}.pin.l2{top:73%}
 }
+@media(min-height:740px) and (max-height:859px) and (min-width:1180px){.top{grid-template-columns:1fr 146px}.lens{width:146px;height:146px}}
 @media(min-height:860px) and (min-width:1180px){.top{grid-template-columns:1fr}.lens{width:220px;height:220px;order:-1;margin:2px auto 0}.info h2{font-size:22px}}
 @media(max-width:1179px){
   .menu .mode{grid-row:1;grid-column:2}
@@ -294,6 +298,7 @@ section{scroll-margin-top:0}
 @media(max-width:350px){.cards{grid-template-columns:repeat(3,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{.menu,.timeline .play,.steps{display:none}}
+.photos img{display:block;width:100%;height:auto;border-radius:12px}.refs{padding-left:18px;margin:8px 0 0;font-size:13px}.refs li{margin-bottom:8px;overflow-wrap:anywhere}.refs a{color:var(--leaf)}
 </style>
 </head>
 <body>
@@ -301,7 +306,7 @@ section{scroll-margin-top:0}
 <div class="app">
 <header class="menu">
   <a class="brand" href="#lab"><svg viewBox="0 0 26 26" aria-hidden="true"><ellipse cx="13" cy="18" rx="9" ry="6.500" fill="#6f8d3a"/><path d="M13 12C13 6 9 4 4 4c0 5 4 7 9 8 0-5 3-8 9-8 0 6-4 8-9 8" fill="#f0a51e"/></svg>Seed Light Lab</a>
-  <nav aria-label="Page sections"><a href="#lab" aria-current=true><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.500 15h9"/></svg>Lab</a><a href="#process"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6M12 10c0-3 3-5 7-5 0 4-3 6-7 6"/></svg>Germination</a><a href="#inside"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 6 0 1 0 16 0 8 6 0 1 0-16 0M12 12c-3 0-4-1-5-3M12 12c1-2 3-3 5-3"/></svg>Inside</a><a href="#compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v13H4zM4 16l5-4 4 3 3-2 4 3M15 9.500v.01"/></svg>Photos</a><a href="#saturation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M5 18c3-8 6-9 14-9"/></svg>Saturation</a><a href="#setup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10v16H7zM10 3h4v4h-4zM10 12h4M10 16h4"/></svg>Experiment</a><a href="#try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4 2.800c-.7.300-1 .8-1 1.700M12 17v.01M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0"/></svg>Try it</a><a href="#science"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2v14"/></svg>Science</a><a href="#data"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M4 14.500h16M10 5v14"/></svg>Data</a></nav>
+  <nav aria-label="Page sections"><a href="#lab" aria-current=true><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.500 15h9"/></svg>Lab</a><a href="#process"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6M12 10c0-3 3-5 7-5 0 4-3 6-7 6"/></svg>Germination</a><a href="#inside"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 6 0 1 0 16 0 8 6 0 1 0-16 0M12 12c-3 0-4-1-5-3M12 12c1-2 3-3 5-3"/></svg>Inside</a><a href="#compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v13H4zM4 16l5-4 4 3 3-2 4 3M15 9.500v.01"/></svg>Day 14</a><a href="#saturation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M5 18c3-8 6-9 14-9"/></svg>Saturation</a><a href="#setup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10v16H7zM10 3h4v4h-4zM10 12h4M10 16h4"/></svg>Experiment</a><a href="#try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4 2.800c-.7.300-1 .8-1 1.700M12 17v.01M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0"/></svg>Try it</a><a href="#science"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2v14"/></svg>Science</a><a href="#data"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M4 14.500h16M10 5v14"/></svg>Data</a></nav>
   <button class="mode" id="mode" type="button" role="switch" aria-checked="false"><i aria-hidden="true"></i>Dark mode</button>
 </header>
 <div>
@@ -396,13 +401,14 @@ section{scroll-margin-top:0}
   </div>
 </div></section>
 
-<section id="compare" class="block" style="padding-top:0"><div class="wrap">
-  <h2>Real photos, side by side</h2>
-  <p class="lead">The five pots on <b id="cmpDay"></b>, the day chosen on the timeline.</p>
-  <div class="photos" id="cmp"></div>
+<section id="compare" class="block" style="background:var(--sheet)"><div class="wrap">
+  <div class="day14">
+    <div><h2>Day 14, side by side</h2><p class="lead" id="cmpNote"></p></div>
+    <div class="photos" id="cmp" tabindex="0" role="region" aria-label="Five plants on Day 14"></div>
+  </div>
 </div></section>
 
-<section id="saturation" class="block" style="background:var(--sheet)"><div class="wrap">
+<section id="saturation" class="block"><div class="wrap">
   <h2>Where does extra light stop helping?</h2>
   <p class="lead">More light usually means more growth, up to a level. After that, extra light adds little. That level is called the saturation point.</p>
   <div class="two">
@@ -410,12 +416,12 @@ section{scroll-margin-top:0}
     <div><h3>Height, day by day</h3><span class="tag" id="dayTag"></span><div id="dayChart"></div><p class="small soft">One line for each light condition.</p></div>
   </div>
   <div class="health">
-    <div><h3 style="font-size:19px">Taller is not always healthier</h3><p style="margin-top:12px">A seedling in the dark stretches to look for light. It can be the tallest and still have a thin stem and pale leaves. So we record the stem and leaf colour along with height.</p></div>
-    <div><div class="rowplants" id="row"></div><div class="scroll"><table><caption>The drawings show the expected pattern on Day 14. “—” means not measured yet.</caption><thead id="hHead"></thead><tbody id="hRows"></tbody></table></div></div>
+    <div><h3>Taller is not always healthier</h3><p style="margin-top:8px">A seedling in the dark stretches to look for light. It can be the tallest and still have a thin stem and pale leaves. So we record the stem and leaf colour along with height.</p></div>
+    <div><div class="rowplants" id="row"></div><div class="scroll"><table><caption>Expected values on Day 14, not measurements. Your own readings replace them.</caption><thead id="hHead"></thead><tbody id="hRows"></tbody></table></div></div>
   </div>
 </div></section>
 
-<section id="setup" class="block"><div class="wrap">
+<section id="setup" class="block" style="background:var(--sheet)"><div class="wrap">
   <h2>The experiment</h2>
   <div class="facts">
     <div><h3>Aim</h3><p>To see how five light conditions affect germination and 14 days of growth.</p><h3 style="margin-top:22px">What we expect</h3><p>Less light gives taller, thinner and paler plants. More light gives shorter plants with stronger stems and greener leaves.</p></div>
@@ -443,20 +449,18 @@ section{scroll-margin-top:0}
     <div><h3>What this study can say</h3><p style="margin-top:8px">How these five plants grew over 14 days, each under its own light.</p></div>
     <div><h3>What it cannot say</h3><p style="margin-top:8px">With one seed per light, it cannot prove a general rule or an exact saturation point. Two seeds can grow differently even in the same light. Pots in more sun are also warmer and dry faster.</p></div>
   </div>
-  <h3 style="margin-top:48px">Where this is useful</h3>
+  <h3 style="margin-top:36px">Where this is useful</h3>
   <p class="uses"><span>Plant nurseries</span><span>Greenhouse shade planning</span><span>Indoor farming</span></p>
 </div></section>
 
 <section id="data" class="block" style="background:var(--sheet)"><div class="wrap">
-  <h2>Readings, references and team</h2>
+  <h2>Readings</h2>
   <p class="lead" id="dataNote"></p>
-  <div class="scroll" style="margin-top:24px" tabindex="0" role="region" aria-label="Readings table"><table style="min-width:760px"><thead><tr><th scope="col">Light</th><th scope="col">Light reading (lux)</th><th scope="col">Germinated on day</th><th scope="col">Shoot, Day 14 (cm)</th><th scope="col">Root (cm)</th><th scope="col">Leaves, Day 14</th><th scope="col">Dry weight (mg)</th></tr></thead><tbody id="rows"></tbody></table></div>
-  <p style="margin-top:20px"><button class="btn" id="csv" type="button">Download CSV</button></p>
-  <div class="end">
-    <div><h3>Conclusion</h3><p class="soft">To be written after the real readings.</p></div>
-    <div><h3>References</h3><p class="soft">To add: papers and methods used.</p></div>
-    <div><h3>Team</h3><p class="soft">To add: student, guide, department and college.</p></div>
-  </div>
+  <div class="scroll" style="margin-top:20px" tabindex="0" role="region" aria-label="Readings table"><table class="grid"><thead><tr><th scope="col">Light</th><th scope="col">Light reading (lux)</th><th scope="col">Germinated on day</th><th scope="col">Shoot, Day 14 (cm)</th><th scope="col">Root (cm)</th><th scope="col">Leaves, Day 14</th><th scope="col">Dry weight (mg)</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p style="margin-top:16px"><button class="btn" id="csv" type="button">Download CSV</button></p>
+  <h3 style="margin-top:44px">Expected on Day 14</h3>
+  <p class="small soft" style="max-width:75ch;margin-top:6px">These are not results. They are estimated ranges based on general trends in shade studies. Your own measurements may differ.</p>
+  <div class="scroll" style="margin-top:14px" tabindex="0" role="region" aria-label="Expected values table"><table class="grid"><thead id="expHead"></thead><tbody id="expRows"></tbody></table></div>
 </div></section>
 </main>
 <footer><div class="wrap">Seed Light Lab. B.Tech Biotechnology project.</div></footer>
@@ -848,7 +852,11 @@ function drawDays(){
 }
 $("row").innerHTML=L.map((x,i)=>`<svg viewBox="0 18 120 158" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${seedling(14,i).replace(/#f0e7c8/g,"#d3c48c").replace(/#e2cf80/g,"#cdb655")}</svg>`).join("");
 $("hHead").innerHTML=`<tr><td></td>${L.map((x,i)=>`<th scope="col">${label(i)}</th>`).join("")}</tr>`;
-$("hRows").innerHTML=[["Height, cm",x=>x.shoot[14]],["Stem, mm",x=>x.stemMm],["Leaf colour",x=>x.leafColour]].map(r=>`<tr><th scope="row">${r[0]}</th>${L.map(x=>`<td>${esc(val(r[1](x)))}</td>`).join("")}</tr>`).join("");
+$("hRows").innerHTML=[["Height, cm",x=>x.shoot[14],1],["Stem, mm",x=>x.stemMm,3],["Leaf colour",x=>x.leafColour,5]].map(r=>`<tr><th scope="row">${r[0]}</th>${L.map((x,i)=>`<td>${has(r[1](x))?esc(r[1](x)):esc(window.LAB.expected[r[2]].values[i])}</td>`).join("")}</tr>`).join("");
+$("cmp").innerHTML=L.map((x,i)=>{ const real=has(x.photos[14]),f=real?x.photos[14]:window.LAB.illustrations[i]; return `<figure><img ${real?'class="real" ':""}src="photos/${encodeURIComponent(f)}" width="300" height="790" loading="lazy" alt="${real?"Photo":"AI illustration"}: seed ${i+1}, ${label(i)}, Day 14"><figcaption><b>${label(i)}</b>Seed ${i+1}<br>${real?"Photo":"AI illustration"}</figcaption></figure>`; }).join("");
+$("cmpNote").textContent=L.every(x=>has(x.photos[14]))?"Photos of the five pots on Day 14.":"AI-generated illustrations of how the five plants are expected to look on Day 14. They are not photographs of this experiment.";
+$("expRows").innerHTML=window.LAB.expected.map(r=>`<tr><th scope="row">${esc(r.label)}</th>${r.values.map(v=>`<td>${esc(v)}</td>`).join("")}</tr>`).join("");
+$("expHead").innerHTML=`<tr><th scope="col">Day 14</th>${L.map((x,i)=>`<th scope="col">${label(i)}</th>`).join("")}</tr>`;
 
 /* setup figure */
 { let o=`<rect width="700" height="330" rx="10" fill="#fff0b8"/><rect y="276" width="700" height="54" fill="#a98d5f"/><circle cx="350" cy="34" r="19" fill="#f0a51e"/><text x="380" y="39" font-size="15">Same sun for all</text>`;
@@ -895,8 +903,6 @@ function text(){
   $("prev").disabled=day===0; $("nextb").disabled=!nx;
   const x=L[light]; $("statHead").textContent=`Readings, Seed ${light+1}, Day ${day}`;
   $("stats").innerHTML=[["Germinated on",x.germinatedDay,""],["Shoot length",x.shoot[day],"cm"],["Root, Day 14",x.rootCm,"cm"],["Leaves",x.leaves[day],""]].map(s=>`<div><dt>${s[0]}</dt><dd>${has(s[1])?`${esc(s[1])} <small>${s[2]}</small>`:`—`}</dd></div>`).join("");
-  $("cmpDay").textContent=`Day ${day}`;
-  $("cmp").innerHTML=L.map((x,i)=>`<figure>${has(x.photos[day])?`<img src="photos/${encodeURIComponent(x.photos[day])}" alt="Seed ${i+1}, ${label(i)}, Day ${day}">`:`<div class="slot">Photo to add<br>Day ${day}</div>`}<figcaption><b>${label(i)}</b>Seed ${i+1}</figcaption></figure>`).join("");
   drawCell();
 }
 let say=0;
